@@ -7,17 +7,40 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
-:root{--navy:#102747;--navy2:#183b63;--teal:#0f8b83;--gold:#e5b94c;--bg:#f3f6fb;--card:#fff;--ink:#17263d;--muted:#6c7b91;--line:#e4eaf2;--danger:#c94c55;--ok:#13866d;--shadow:0 12px 30px #10274712}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.wrap{max-width:1120px;margin:auto;padding:16px}.top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:14px 0;position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}.topin{max-width:1120px;margin:auto;padding:0 16px;display:flex;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px;flex:1}.hamb,.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:9px 12px}.pill{font-size:12px;border-radius:99px;background:#ffffff20;padding:5px 10px}.hero{background:linear-gradient(135deg,#102747,#176d76);color:white;border-radius:22px;padding:24px;margin:18px 0;box-shadow:var(--shadow)}.hero h1{margin:0 0 8px;font-size:26px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.card h3{margin:0 0 12px}.btn{background:var(--teal);color:white;padding:11px 15px;border-radius:12px;font-weight:700}.btn.secondary{background:var(--navy)}.btn.gold{background:var(--gold);color:#32270d}.btn.outline{background:transparent;color:var(--navy);border:1px solid var(--line)}.btn.red{background:var(--danger)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.field{display:grid;gap:6px;margin:10px 0}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;color:var(--ink)}textarea{min-height:84px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stat{font-size:26px;font-weight:800;color:var(--teal)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.nav button{background:#e8eef6;color:var(--navy);padding:10px 13px;border-radius:12px}.nav button.active{background:var(--navy);color:white}.menu{position:fixed;inset:0 auto 0 0;width:min(320px,85vw);background:var(--navy);color:white;z-index:10;padding:22px;box-shadow:0 0 0 999px #0008;overflow:auto}.menu button{display:block;width:100%;text-align:right;background:#ffffff12;color:white;padding:13px;border-radius:12px;margin:8px 0}.close{float:left;background:#ffffff20;color:white;border-radius:10px;padding:7px}.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.tag{display:inline-block;font-size:11px;border-radius:99px;padding:4px 8px;background:#e6f4f1;color:#08776b}.tag.pending{background:#fff4d8;color:#8a6500}.tag.final{background:#e4f4ed;color:#08734e}.tag.negative{background:#fdebed;color:#a52e3b}.bar{height:10px;background:#e9eef4;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#54c4ad);border-radius:99px}.chart{display:flex;align-items:end;gap:10px;height:130px;padding:10px 0}.chart div{flex:1;background:linear-gradient(#18a99a,#0f766e);border-radius:7px 7px 0 0;min-width:16px;position:relative}.chart small{position:absolute;bottom:-22px;right:0;left:0;text-align:center;font-size:10px}.login{max-width:470px;margin:5vh auto}.logo{font-size:42px}.notice{background:#fff8df;border:1px solid #f1df9d;border-radius:12px;padding:12px;color:#6b551b;font-size:13px}.footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}.dark{--bg:#0c1728;--card:#14243a;--ink:#edf3fb;--muted:#a9b7c9;--line:#263b55}.dark .item,.dark .field input,.dark .field select,.dark .field textarea,.dark .search{background:#172a43;color:#edf3fb;border-color:#2b405b}.dark .nav button{background:#203752;color:#dce8f6}.dark .nav button.active{background:#0f8b83}.dark .bar{background:#263b55}.dark .notice{background:#40371d;color:#f8e6a8;border-color:#6e5a20}
-@media(max-width:600px){.wrap{padding:12px}.hero{padding:18px}.hero h1{font-size:22px}.topin{gap:8px}.brand{font-size:18px}}
+:root{--navy:#102747;--navy2:#1d456e;--teal:#087f78;--gold:#e7bd55;--bg:#f4f7fb;--card:#fff;--ink:#17283f;--muted:#718096;--line:#e4eaf1;--danger:#c94c55;--shadow:0 12px 34px #10274710}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.top{background:linear-gradient(115deg,#102747,#1d456e);color:#fff;padding:12px 0;position:sticky;top:0;z-index:5;box-shadow:0 5px 22px #10274720}.topin{max-width:1120px;margin:auto;padding:0 18px;display:flex;align-items:center;gap:12px}.brand{font-weight:800;font-size:21px;flex:1}.hamb,.ghost{background:#ffffff16;color:#fff;border:1px solid #ffffff35;border-radius:14px;width:44px;height:44px;font-size:19px;display:grid;place-items:center}.pill{font-size:12px;border-radius:99px;background:#ffffff20;padding:6px 12px}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px}.hero{background:linear-gradient(125deg,#102747,#176d76);color:white;border-radius:23px;padding:24px;margin:18px 0;box-shadow:var(--shadow)}.hero h1{margin:0 0 7px;font-size:25px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 8px 26px #10274709}.card h3{margin:0 0 14px}.btn{background:var(--teal);color:white;padding:12px 16px;border-radius:13px;font-weight:700;min-height:46px}.btn.secondary{background:var(--navy)}.btn.gold{background:var(--gold);color:#34290e}.btn.outline{background:#fff;color:var(--navy);border:1px solid #dce4ee}.btn.red{background:var(--danger)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-weight:700;font-size:14px;color:#34465d}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #dfe6ef;background:#fbfcfe;border-radius:13px;padding:13px 14px;color:var(--ink);min-height:49px;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#0f9187;box-shadow:0 0 0 3px #0f918718;background:#fff}textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stat{font-size:26px;font-weight:800;color:var(--teal)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.nav button{background:#e8eef6;color:var(--navy);padding:10px 14px;border-radius:12px}.nav button.active{background:var(--navy);color:white}
+.menu{position:fixed;inset:0 auto 0 0;width:min(320px,85vw);background:var(--navy);color:white;z-index:10;padding:22px;box-shadow:0 0 0 999px #0008;overflow:auto}.menu button{display:block;width:100%;text-align:right;background:#ffffff12;color:white;padding:13px;border-radius:12px;margin:8px 0}.close{float:left;background:#ffffff20;color:white;border-radius:10px;padding:7px}.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.tag{display:inline-block;font-size:11px;border-radius:99px;padding:4px 9px;background:#e6f4f1;color:#08776b}.tag.pending{background:#fff4d8;color:#8a6500}.tag.final{background:#e4f4ed;color:#08734e}.tag.negative{background:#fdebed;color:#a52e3b}.bar{height:10px;background:#e9eef4;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#54c4ad);border-radius:99px}.chart{display:flex;align-items:end;gap:10px;height:130px;padding:10px 0}.chart div{flex:1;background:linear-gradient(#18a99a,#0f766e);border-radius:7px 7px 0 0;min-width:16px;position:relative}.chart small{position:absolute;bottom:-22px;right:0;left:0;text-align:center;font-size:10px}.chart-data{display:flex;align-items:end;gap:12px;min-height:170px;padding:12px 4px 8px;overflow-x:auto}.chart-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:65px;flex:1}.chart-value{font-size:12px;font-weight:700;color:var(--teal)}.chart-track{height:115px;width:100%;max-width:48px;background:#e9eef4;border-radius:9px;display:flex;align-items:end;overflow:hidden}.chart-track span{display:block;width:100%;background:linear-gradient(#18a99a,#0f766e);border-radius:8px 8px 0 0}.chart-col small{font-size:11px;text-align:center}.dark .chart-track{background:#263b55}
+.login{max-width:500px;margin:28px auto 45px}.login .hero{margin:0 0 16px;padding:23px 20px;text-align:center}.logo{width:62px;height:62px;margin:0 auto 10px;border-radius:19px;background:#ffffff20;border:1px solid #ffffff38;display:grid;place-items:center;font-size:30px}.login .hero h1{font-size:23px}.login .hero p{margin:4px 0 0;color:#e0eaf4;font-size:13px}.login-card{padding:24px}.login-heading{margin:0 0 3px;font-size:21px}.login-sub{font-size:13px;color:var(--muted);margin:0 0 17px}.login .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.login .actions .btn{width:100%;padding:11px 9px}.login .wide{grid-column:1/-1}.login .notice{margin-top:15px}.login details{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}.login summary{cursor:pointer;font-weight:700;color:var(--navy)}.footer{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.dark{--bg:#0c1728;--card:#14243a;--ink:#edf3fb;--muted:#a9b7c9;--line:#263b55}.dark .item,.dark .field input,.dark .field select,.dark .field textarea,.dark .search{background:#172a43;color:#edf3fb;border-color:#2b405b}.dark .nav button{background:#203752;color:#dce8f6}.dark .nav button.active{background:#0f8b83}.dark .bar{background:#263b55}.dark .notice{background:#40371d;color:#f8e6a8;border-color:#6e5a20}.dark .btn.outline{background:#172a43;color:#edf3fb;border-color:#344b67}.dark .field label{color:#d5e0ed}
+@media(max-width:600px){.wrap{padding:13px 12px}.topin{padding:0 13px;gap:9px}.brand{font-size:18px}.login{margin:18px auto 32px}.login .hero{padding:20px 15px}.login-card{padding:19px 16px}.login .actions .btn{font-size:13px;min-height:44px}.hero h1{font-size:22px}}
+
+@media print{.top,.menu,.nav,.actions,button,.footer,#login{display:none!important}.wrap{max-width:none;padding:0}.card,.hero{box-shadow:none;border:0;break-inside:avoid}.hero{background:#fff!important;color:#000!important;padding:0}.item{break-inside:avoid}body{background:#fff;color:#000;font-size:12pt}.bar{border:1px solid #aaa}}
 </style></head>
 <body>
 <header class="top"><div class="topin"><button class="hamb" onclick="toggleMenu()">☰</button><div class="brand">Rozome 1</div><span class="pill" id="rolePill">خوش آمدید</span><button class="ghost" onclick="showPage('notifications')">♧</button></div></header>
 <aside id="side" class="menu hidden"><button class="close" onclick="toggleMenu()">✕</button><h2>Rozome 1</h2><p class="muted" style="color:#b9c9dc">منوی برنامه</p><button onclick="showPage('settings');toggleMenu()">⚙️ تنظیمات</button><button onclick="showPage('plans');toggleMenu()">⭐ پلن‌ها</button><button onclick="showPage('support');toggleMenu()">🎧 پشتیبانی</button><button onclick="showPage('about');toggleMenu()">ℹ️ درباره برنامه و راهنما</button><button onclick="logout();toggleMenu()">خروج از حساب</button></aside>
 <main class="wrap">
 <section id="login" class="login">
- <div class="hero" style="text-align:center"><div class="logo">🎓</div><h1>رزومه ۱ | Rozome 1</h1><p>پرونده و سنجش عملکرد دانش‌آموزان هنرستان</p></div>
- <div class="card"><h2>ورود به نرم‌افزار</h2><div class="field"><label>روش ورود</label><select id="loginMethod" onchange="switchLogin()"><option value="email">ایمیل و رمز عبور</option><option value="phone">شماره موبایل</option></select></div><div class="field"><label id="loginLabel">ایمیل</label><input id="loginId" type="email" placeholder="name@example.com" autocomplete="username"></div><div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password"></div><div class="actions"><button id="primaryAuthButton" class="btn" onclick="emailSignIn()">ورود با ایمیل</button><button class="btn outline" disabled title="به‌زودی فعال می‌شود">ورود با شماره (بزودی)</button><button class="btn secondary" onclick="googleSignIn()">ورود با Google</button></div><div class="actions"><button id="registerButton" class="btn outline" onclick="register()">ساخت حساب رایگان با ایمیل</button><button class="btn gold" onclick="guest()">ورود به‌عنوان مهمان</button><button class="btn outline" onclick="resetEmailPassword()">فراموشی رمز عبور</button></div><p id="authMessage" class="notice">ورود با ایمیل، Google و مهمان از مسیر رایگان Firebase قابل راه‌اندازی است. برای شماره موبایل، ورود بدون پیامک هنوز به سرویس امن جداگانه نیاز دارد؛ شماره تأییدنشده را حساب تأییدشده حساب نمی‌کنیم.</p><details style="margin-top:14px"><summary>حالت آزمایشی رابط (بدون حساب واقعی)</summary><p class="muted">فقط برای تست نمایشی؛ این دکمه‌ها احراز هویت واقعی نیستند.</p><div class="actions"><button class="btn outline" onclick="demoLogin('student')">نمایش پنل دانش‌آموز</button><button class="btn outline" onclick="demoLogin('teacher')">نمایش پنل معلم</button></div></details></div>
+ <div class="hero"><div class="logo">🎓</div><h1>رزومه ۱</h1><p>سامانه پرونده و پیشرفت دانش‌آموزان هنرستان</p></div>
+ <div class="card login-card">
+  <h2 class="login-heading">ورود به حساب کاربری</h2><p class="login-sub">برای ادامه، روش ورود را انتخاب کنید.</p>
+  <div class="field"><label>روش ورود</label><select id="loginMethod" onchange="switchLogin()"><option value="email">ایمیل و رمز عبور</option><option value="phone">شماره موبایل</option></select></div>
+  <div class="field"><label id="loginLabel">ایمیل</label><input id="loginId" type="email" placeholder="name@example.com" autocomplete="username"></div>
+  <div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password"></div>
+  <div class="actions">
+   <button id="primaryAuthButton" class="btn wide" onclick="emailSignIn()">ورود با ایمیل</button>
+   <button class="btn secondary wide" onclick="googleSignIn()">ورود با Google</button>
+   <button id="registerButton" class="btn outline wide" onclick="register()">ساخت حساب رایگان با ایمیل</button>
+   <button class="btn gold wide" onclick="guest()">ورود به‌عنوان مهمان</button>
+   <button class="btn outline wide" onclick="resetEmailPassword()">فراموشی رمز عبور</button>
+   <button class="btn outline wide" disabled title="به‌زودی فعال می‌شود">ورود با شماره (به‌زودی)</button>
+  </div>
+  <p id="authMessage" class="notice">برای ورود واقعی، اتصال Firebase باید توسط صاحب پروژه تنظیم شود. ورود آزمایشی را می‌توانید از بخش پایین امتحان کنید.</p>
+  <details><summary>ورود آزمایشی برای بررسی ظاهر برنامه</summary><p class="muted">این حساب‌ها نمایشی‌اند و برای اطلاعات واقعی استفاده نمی‌شوند.</p><div class="actions"><button class="btn outline" onclick="demoLogin('student')">نمایش پنل دانش‌آموز</button><button class="btn outline" onclick="demoLogin('teacher')">نمایش پنل معلم</button></div></details>
+ </div>
 </section>
 <section id="app" class="hidden">
  <div class="hero"><h1 id="welcome">سلام 👋</h1><p id="subtitle">پرونده‌ها و گزارش‌های آموزشی</p><div class="row"><span class="pill" id="modePill"></span><span class="pill">نسخه آزمایشی</span></div></div>
@@ -41,7 +64,7 @@ function enter(){$('login').classList.add('hidden');$('app').classList.remove('h
 function logout(){role='guest';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('rolePill').textContent='خوش آمدید'}
 function toggleMenu(){$('side').classList.toggle('hidden')}
 function buildNav(){let items=role==='teacher'?[['home','خانه'],['students','دانش‌آموزان'],['record','ثبت اطلاعات'],['search','جست‌وجو'],['reports','گزارش‌ها']]:role==='student'?[['home','خانه'],['myfile','پرونده من'],['complaint','اعتراض'],['search','جست‌وجو']]:[['home','معرفی'],['plans','پلن‌ها'],['support','پشتیبانی']];$('nav').innerHTML=items.map(([p,t])=>'<button class="'+(page===p?'active':'')+'" onclick="showPage(\''+p+'\')">'+t+'</button>').join('')}
-function showPage(p){const allowed=role==='teacher'?['home','students','record','search','reports','settings','plans','support','about','notifications']:role==='student'?['home','myfile','complaint','search','settings','plans','support','about','notifications']:['home','plans','support','about','settings'];if(!allowed.includes(p)){p='home'}page=p;if(!$('app').classList.contains('hidden'))buildNav();let v=$('view');if(!v)return;let out='';
+function showPage(p){const allowed=role==='teacher'?['home','students','record','search','reports','settings','plans','support','about','notifications']:role==='student'?['home','myfile','social','charts','complaint','search','settings','plans','support','about','notifications']:['home','plans','support','about','settings'];if(!allowed.includes(p)){p='home'}page=p;if(!$('app').classList.contains('hidden'))buildNav();let v=$('view');if(!v)return;let out='';
 if(p==='home'){out=role==='teacher'?teacherHome():role==='student'?studentHome():guestHome()}
 if(p==='students')out=studentsPage();if(p==='record')out=recordPage();if(p==='myfile')out=myFile();if(p==='complaint')out=complaintPage();if(p==='search')out=searchPage();if(p==='reports')out=reportsPage();if(p==='settings')out=settingsPage();if(p==='plans')out=plansPage();if(p==='support')out=supportPage();if(p==='notifications')out='<div class="card"><h3>اعلان‌ها</h3><p>اعلان‌های ثبت نهایی معلم و پاسخ اعتراض‌ها اینجا نمایش داده می‌شوند.</p></div>';if(p==='about')out='<div class="card"><h3>درباره Rozome 1</h3><p>سامانه پرونده و عملکرد دانش‌آموزان هنرستان.</p><p>زبان‌ها: فارسی ایران، فارسی افغانستان، انگلیسی آمریکا و ترکی.</p></div>';v.innerHTML=out}
 function teacherHome(){return '<div class="grid"><div class="card"><div class="muted">دانش‌آموزان نمونه</div><div class="stat">'+db.students.length+'</div></div><div class="card"><div class="muted">ثبت‌های موقت</div><div class="stat">'+db.drafts.length+'</div></div><div class="card"><div class="muted">پرونده‌های نهایی</div><div class="stat">'+db.students.reduce((n,s)=>n+s.grades.length+s.activities.length,0)+'</div></div></div><div class="card" style="margin-top:14px"><h3>کارهای معلم</h3><p>ثبت نمره، فعالیت مثبت و منفی، گزارش پیشرفت و رسانه دانش‌آموز.</p><div class="actions"><button class="btn" onclick="showPage(\'record\')">ثبت اطلاعات</button><button class="btn secondary" onclick="showPage(\'students\')">مدیریت دانش‌آموزان</button><button class="btn outline" onclick="showPage(\'reports\')">گزارش عملکرد</button></div></div>'}
@@ -49,12 +72,68 @@ function studentHome(){let s=db.students.find(x=>x.id===currentStudent)||db.stud
 function guestHome(){return '<div class="card"><h3>محیط آشنایی با برنامه</h3><p>برای حفظ حریم خصوصی، مهمان فقط بخش‌های معرفی، پلن‌ها و راهنما را می‌بیند و به پرونده واقعی دسترسی ندارد.</p><div class="actions"><button class="btn" onclick="showPage(\'plans\')">مشاهده پلن‌ها</button><button class="btn secondary" onclick="showPage(\'support\')">پشتیبانی</button></div></div>'}
 function studentsPage(){if(role!=='teacher')return '';return '<div class="card"><h3>دانش‌آموزان</h3><div class="list">'+db.students.map(s=>'<div class="item"><b>'+s.name+'</b><p class="muted">'+s.code+' · '+s.className+'</p><button class="btn outline" onclick="currentStudent=\''+s.id+'\';showPage(\'record\')">ثبت اطلاعات</button></div>').join('')+'</div><div class="actions"><button class="btn" onclick="addStudent()">افزودن دانش‌آموز</button></div></div>'}
 function addStudent(){let name=prompt('نام دانش‌آموز؟');if(!name)return;db.students.push({id:'s'+Date.now(),name,code:'-',className:'-',grades:[],activities:[],progress:0,photo:'',audio:[],video:[],images:[],instagram:'',youtube:''});save();showPage('students')}
-function recordPage(){if(role!=='teacher')return '';return '<div class="card"><h3>ثبت اطلاعات دانش‌آموز</h3><div class="field"><label>انتخاب دانش‌آموز</label><select id="recStudent">'+db.students.map(s=>'<option value="'+s.id+'">'+s.name+'</option>').join('')+'</select></div><div class="field"><label>نوع ثبت</label><select id="recType"><option value="grade">نمره</option><option value="activity">فعالیت مثبت</option><option value="negative">فعالیت منفی</option><option value="progress">درصد پیشرفت</option><option value="note">گزارش و توضیحات</option></select></div><div class="field"><label>عنوان / درس</label><input id="recTitle" placeholder="عنوان یا نام درس"></div><div class="field"><label>نمره (در صورت ثبت نمره)</label><input id="recScore" type="number" min="0" max="20" placeholder="۰ تا ۲۰"></div><div class="field"><label>جزئیات</label><textarea id="recDetail"></textarea></div><div class="notice">ثبت موقت فقط برای معلم قابل مشاهده است. ثبت نهایی پس از تأیید، برای دانش‌آموز نمایش داده می‌شود.</div><div class="actions"><button class="btn outline" onclick="saveRecord(false)">ذخیره موقت</button><button class="btn" onclick="saveRecord(true)">ثبت نهایی و نمایش به دانش‌آموز</button></div></div><div class="card" style="margin-top:14px"><h3>فایل و اطلاعات تکمیلی</h3><div class="field"><label>عکس / صوت / ویدئو</label><input id="mediaFile" type="file" accept="image/*,audio/*,video/*"></div><div class="field"><label>لینک اینستاگرام</label><input id="ig" placeholder="https://instagram.com/..."></div><div class="field"><label>لینک یوتیوب</label><input id="yt" placeholder="https://youtube.com/..."></div><button class="btn secondary" onclick="saveMedia()">ذخیره اطلاعات رسانه‌ای</button></div><div class="card" style="margin-top:14px"><h3>ثبت‌های موقت</h3>'+draftList()+'</div>'}
-function draftList(){return db.drafts.length?'<div class="list">'+db.drafts.map((d,i)=>'<div class="item"><b>'+d.title+'</b><p>'+d.detail+'</p><span class="tag pending">موقت</span> <button class="btn" onclick="finalizeDraft('+i+')">ثبت نهایی</button></div>').join('')+'</div>':'<p class="muted">موردی وجود ندارد.</p>'}
-function saveRecord(final){let s=db.students.find(x=>x.id===$('recStudent').value),type=$('recType').value,title=$('recTitle').value.trim(),detail=$('recDetail').value.trim(),score=Number($('recScore').value);if(!title){alert('عنوان را وارد کنید');return}let d={studentId:s.id,type,title,detail,score,date:new Date().toLocaleDateString('fa-IR'),status:final?'final':'draft'};if(type==='grade'&&(!Number.isFinite(score)||score<0||score>20)){alert('نمره باید بین ۰ تا ۲۰ باشد');return}if(final)applyRecord(d);else db.drafts.push(d);save();alert(final?'ثبت نهایی شد و در پرونده دانش‌آموز نمایش داده می‌شود.':'به‌صورت موقت ذخیره شد و فقط برای معلم قابل مشاهده است.');showPage('record')}
+function recordPage(){
+ if(role!=='teacher')return '';
+ const s=db.students.find(x=>x.id===currentStudent)||db.students[0];
+ const media=(s.mediaFiles||[]);
+ return '<div class="card"><h3>ثبت اطلاعات دانش‌آموز</h3><div class="field"><label>انتخاب دانش‌آموز</label><select id="recStudent" onchange="currentStudent=this.value;showPage(\'record\')">'+db.students.map(x=>'<option value="'+x.id+'" '+(x.id===s.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select></div><div class="field"><label>نوع ثبت</label><select id="recType"><option value="grade">نمره</option><option value="activity">فعالیت مثبت</option><option value="negative">فعالیت منفی</option><option value="progress">درصد پیشرفت</option><option value="note">گزارش و توضیحات</option></select></div><div class="field"><label>عنوان / درس</label><input id="recTitle" placeholder="عنوان یا نام درس"></div><div class="field"><label>نمره (در صورت ثبت نمره)</label><input id="recScore" type="number" min="0" max="20" placeholder="۰ تا ۲۰"></div><div class="field"><label>جزئیات</label><textarea id="recDetail"></textarea></div><div class="notice">ثبت موقت فقط برای معلم قابل مشاهده است. ثبت نهایی پس از تأیید، برای دانش‌آموز نمایش داده می‌شود.</div><div class="actions"><button class="btn outline" onclick="saveRecord(false)">ذخیره موقت</button><button class="btn" onclick="saveRecord(true)">ثبت نهایی و نمایش به دانش‌آموز</button></div></div><div class="card" style="margin-top:14px"><h3>فایل و اطلاعات تکمیلی</h3><div class="field"><label>عکس / صوت / ویدئو</label><input id="mediaFile" type="file" accept="image/*,audio/*,video/*"></div><div class="field"><label>لینک اینستاگرام</label><input id="ig" value="'+(s.instagram||'')+'" placeholder="https://instagram.com/..."></div><div class="field"><label>لینک یوتیوب</label><input id="yt" value="'+(s.youtube||'')+'" placeholder="https://youtube.com/..."></div><button class="btn secondary" onclick="saveMedia()">ذخیره اطلاعات رسانه‌ای</button><h3 style="margin-top:18px">مدیریت رسانه‌های این دانش‌آموز</h3>'+(media.length?'<div class="list">'+media.map(m=>'<div class="item"><b>'+m.name+'</b><p class="muted">'+m.type+' · '+Math.ceil(m.size/1024)+' KB · '+(m.status==='published'?'نهایی و قابل مشاهده برای دانش‌آموز':'موقت و فقط برای معلم')+'</p><div class="actions"><button class="btn outline" onclick="openMedia(\''+m.id+'\')">باز کردن</button><button class="btn red" onclick="deleteMedia(\''+m.id+'\')">حذف</button></div></div>').join('')+'</div>':'<p class="muted">فایلی پیوست نشده است.</p>')+'</div><div class="card" style="margin-top:14px"><h3>ثبت‌های موقت</h3>'+draftList()+'</div>';
+}
+function publishStudentMedia(studentId,ids){
+ const s=db.students.find(x=>x.id===studentId);if(!s)return;
+ s.mediaFiles=s.mediaFiles||[];
+ s.mediaFiles.forEach(m=>{if((!ids||ids.includes(m.id))&&m.status==='draft'){m.status='published';m.publishedAt=new Date().toISOString()}});
+}
+function saveRecord(final){
+ const s=db.students.find(x=>x.id===$('recStudent').value);if(!s)return;
+ const type=$('recType').value,title=$('recTitle').value.trim(),detail=$('recDetail').value.trim(),score=Number($('recScore').value);
+ if(!title){alert('عنوان را وارد کنید');return}
+ if(type==='grade'&&(!Number.isFinite(score)||score<0||score>20)){alert('نمره باید بین ۰ تا ۲۰ باشد');return}
+ const mediaIds=(s.mediaFiles||[]).filter(m=>m.status==='draft').map(m=>m.id);
+ const d={studentId:s.id,type,title,detail,score,date:new Date().toLocaleDateString('fa-IR'),status:final?'published':'draft',mediaIds};
+ if(final){applyRecord(d);publishStudentMedia(s.id,mediaIds)}else db.drafts.push(d);
+ save();alert(final?'ثبت نهایی شد؛ اطلاعات و رسانه‌های پیوست‌شده برای دانش‌آموز قابل مشاهده‌اند.':'به‌صورت موقت ذخیره شد و فقط برای معلم قابل مشاهده است.');
+ showPage('record');
+}
 function applyRecord(d){let s=db.students.find(x=>x.id===d.studentId);if(!s)return;if(d.type==='grade')s.grades.push({subject:d.title,score:d.score,term:'ثبت نهایی'});else if(d.type==='activity'||d.type==='negative')s.activities.push({title:d.title,kind:d.type==='negative'?'negative':'positive',date:d.date,detail:d.detail,status:'final'});else if(d.type==='progress')s.progress=Math.max(0,Math.min(100,Number(d.score)||s.progress));else s.activities.push({title:d.title,kind:'positive',date:d.date,detail:d.detail,status:'final'})}
-function finalizeDraft(i){let d=db.drafts.splice(i,1)[0];d.status='final';applyRecord(d);save();showPage('record');alert('ثبت نهایی شد.')}
-function saveMedia(){let s=db.students.find(x=>x.id===$('recStudent').value);s.instagram=$('ig').value;s.youtube=$('yt').value;let f=$('mediaFile').files[0];if(f){let k=f.type.startsWith('image/')?'images':f.type.startsWith('audio/')?'audio':'video';s[k].push({name:f.name,type:f.type,size:f.size})}save();alert('اطلاعات رسانه‌ای ذخیره شد.');}
+function finalizeDraft(i){let d=db.drafts.splice(i,1)[0];if(!d)return;d.status='published';applyRecord(d);publishStudentMedia(d.studentId,d.mediaIds);save();showPage('record');alert('ثبت نهایی شد.')}
+let mediaDatabasePromise;
+function openMediaDatabase(){
+ if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB در این مرورگر در دسترس نیست.'));
+ if(mediaDatabasePromise)return mediaDatabasePromise;
+ mediaDatabasePromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('rozome1-media',1);
+  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('files'))d.createObjectStore('files',{keyPath:'id'})};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('خطا در باز کردن فضای رسانه'));
+ });
+ return mediaDatabasePromise;
+}
+async function storeMediaFile(file){
+ const database=await openMediaDatabase(),id='media-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+ await new Promise((resolve,reject)=>{const tx=database.transaction('files','readwrite');tx.objectStore('files').put({id,blob:file,name:file.name,type:file.type,size:file.size,savedAt:new Date().toISOString()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+ return {id,name:file.name,type:file.type,size:file.size,savedAt:new Date().toISOString()};
+}
+async function openMedia(id){
+ try{const database=await openMediaDatabase();const item=await new Promise((resolve,reject)=>{const tx=database.transaction('files','readonly'),req=tx.objectStore('files').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});if(!item){alert('فایل در حافظه این دستگاه پیدا نشد.');return}const url=URL.createObjectURL(item.blob);const w=window.open(url,'_blank');if(!w)alert('مرورگر اجازه باز کردن پنجره جدید را نداد؛ مجوز پنجره بازشو را بررسی کنید.');}catch(e){alert('باز کردن فایل ناموفق بود: '+e.message)}
+}
+async function deleteMedia(id){
+ if(!confirm('فایل پیوست حذف شود؟'))return;
+ const s=db.students.find(x=>x.id===currentStudent);if(!s)return;
+ s.mediaFiles=(s.mediaFiles||[]).filter(m=>m.id!==id);
+ try{const database=await openMediaDatabase();await new Promise((resolve,reject)=>{const tx=database.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});save();showPage(page)}catch(e){alert('حذف فایل انجام نشد: '+e.message)}
+}
+async function saveMedia(){
+ if(role!=='teacher'){alert('فقط معلم می‌تواند رسانه پیوست کند.');return}
+ const s=db.students.find(x=>x.id===$('recStudent').value);if(!s)return;currentStudent=s.id;
+ s.instagram=$('ig').value.trim();s.youtube=$('yt').value.trim();
+ const f=$('mediaFile').files&&$('mediaFile').files[0];
+ if(f){
+  if(!/^(image|audio|video)\//.test(f.type)){alert('فقط فایل عکس، صوت یا ویدئو مجاز است.');return}
+  if(f.size>50*1024*1024){alert('حجم هر فایل باید کمتر از ۵۰ مگابایت باشد.');return}
+  try{const meta=await storeMediaFile(f);s.mediaFiles=s.mediaFiles||[];meta.status='draft';s.mediaFiles.push(meta);const key=f.type.startsWith('image/')?'images':f.type.startsWith('audio/')?'audio':'video';s[key]=s[key]||[];s[key].push(meta)}catch(e){alert('ذخیره فایل ناموفق بود: '+e.message);return}
+ }
+ save();alert('فایل و اطلاعات رسانه‌ای روی همین دستگاه ذخیره شد. برای همگام‌سازی ابری هنوز اتصال Storage لازم است.');
+ showPage('record');
+}
 function myFile(){let s=db.students.find(x=>x.id===currentStudent)||db.students[0];return '<div class="card"><h3>پرونده دانش‌آموز</h3><h2>'+s.name+'</h2><p class="muted">کد: '+s.code+' · '+s.className+'</p><h3>نمرات نهایی ثبت‌شده</h3>'+ (s.grades.length?'<div class="list">'+s.grades.map(g=>'<div class="item">'+g.subject+' <b style="float:left">'+g.score+' از ۲۰</b><p class="muted">'+g.term+'</p></div>').join('')+'</div>':'<p class="muted">هنوز نمره نهایی ثبت نشده است.</p>')+'<h3 style="margin-top:18px">فعالیت‌های ثبت نهایی</h3>'+ (s.activities.length?'<div class="list">'+s.activities.map(a=>'<div class="item"><b>'+a.title+'</b> <span class="tag '+(a.kind==='negative'?'negative':'final')+'">'+(a.kind==='negative'?'نیازمند بهبود':'مثبت')+'</span><p>'+a.detail+'</p><small>'+a.date+'</small></div>').join('')+'</div>':'<p class="muted">فعالیتی ثبت نشده است.</p>')+'<h3>پیشرفت</h3><div class="stat">'+s.progress+'٪</div><div class="bar"><span style="width:'+s.progress+'%"></span></div><div class="actions"><button class="btn" onclick="exportPDF()">خروجی PDF / چاپ</button><button class="btn secondary" onclick="exportWord()">خروجی Word</button><button class="btn outline" onclick="showPage(\'complaint\')">ثبت اعتراض</button></div></div>'}
 function complaintPage(){return '<div class="card"><h3>اعتراض دانش‌آموز</h3><p>فقط درباره موارد ثبت نهایی‌شده توسط معلم می‌توانید اعتراض ثبت کنید.</p><div class="field"><label>مورد مورد اعتراض</label><select id="complaintItem">'+(db.students.find(x=>x.id===currentStudent)||db.students[0]).grades.map(g=>'<option>'+g.subject+' - نمره '+g.score+'</option>').concat((db.students.find(x=>x.id===currentStudent)||db.students[0]).activities.map(a=>'<option>'+a.title+'</option>')).join('')+'</select></div><div class="field"><label>توضیحات اعتراض</label><textarea id="complaintText" placeholder="دلیل اعتراض را بنویسید"></textarea></div><button class="btn" onclick="sendComplaint()">ثبت اعتراض</button><h3 style="margin-top:20px">اعتراض‌های من</h3>'+db.complaints.filter(c=>c.studentId===currentStudent).map(c=>'<div class="item"><b>'+c.item+'</b><p>'+c.text+'</p><span class="tag">'+c.status+'</span></div>').join('')+'</div>'}
 function sendComplaint(){let t=$('complaintText').value.trim();if(!t){alert('توضیحات را بنویسید');return}db.complaints.push({studentId:currentStudent,item:$('complaintItem').value,text:t,status:'در انتظار بررسی'});save();alert('اعتراض ثبت شد.');showPage('complaint')}
@@ -67,15 +146,52 @@ function plansPage(){return '<div class="grid"><div class="card"><h3>پلن را
 function supportPage(){return '<div class="card"><h3>پشتیبانی</h3><div class="field"><label>موضوع</label><input id="supTitle"></div><div class="field"><label>پیام</label><textarea id="supText"></textarea></div><button class="btn" onclick="sendSupport()">ارسال پیام</button><p class="muted">ارسال آنلاین پیام پس از راه‌اندازی سرویس پشتیبانی فعال می‌شود؛ در این نسخه پیام در همین مرورگر ذخیره می‌شود.</p></div>'}
 function sendSupport(){db.support.push({title:$('supTitle').value,text:$('supText').value});save();alert('پیام در نسخه آزمایشی ذخیره شد.')}
 function exportPDF(){window.print()}
-async function exportWord(){let s=db.students.find(x=>x.id===currentStudent)||db.students[0];let html='<html><meta charset="utf-8"><body dir="rtl"><h1>پرونده '+s.name+'</h1><p>کد: '+s.code+'</p><h2>نمرات</h2><ul>'+s.grades.map(g=>'<li>'+g.subject+': '+g.score+'</li>').join('')+'</ul><h2>فعالیت‌ها</h2><ul>'+s.activities.map(a=>'<li>'+a.title+' - '+a.detail+'</li>').join('')+'</ul><p>پیشرفت: '+s.progress+'%</p></body></html>';let blob=new Blob(['\ufeff',html],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Rozome1-'+s.code+'.doc';a.click();URL.revokeObjectURL(a.href)}
+function xmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function crc32(bytes){let crc=0xffffffff;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^0xffffffff)>>>0}
+function joinBytes(parts){const total=parts.reduce((n,p)=>n+p.length,0),out=new Uint8Array(total);let offset=0;for(const p of parts){out.set(p,offset);offset+=p.length}return out}
+function createStoredZip(files){
+ const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+ for(const [name,content] of Object.entries(files)){
+  const filename=enc.encode(name),data=enc.encode(content),crc=crc32(data);
+  const local=new Uint8Array(30+filename.length+data.length),lv=new DataView(local.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0,true);lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,filename.length,true);lv.setUint16(28,0,true);local.set(filename,30);local.set(data,30+filename.length);locals.push(local);
+  const central=new Uint8Array(46+filename.length),cv=new DataView(central.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,filename.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);central.set(filename,46);centrals.push(central);offset+=local.length;
+ }
+ const centralBytes=joinBytes(centrals),localBytes=joinBytes(locals),end=new Uint8Array(22),ev=new DataView(end.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralBytes.length,true);ev.setUint32(16,localBytes.length,true);ev.setUint16(20,0,true);
+ return joinBytes([localBytes,centralBytes,end]);
+}
+function buildDocxBlob(s){
+ const paragraphs=[];
+ const add=(text,bold=false)=>paragraphs.push('<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr>'+(bold?'<w:b/>':'')+'</w:rPr><w:t xml:space="preserve">'+xmlEscape(text)+'</w:t></w:r></w:p>');
+ add('پرونده و رزومه دانش‌آموز',true);add('نام: '+s.name);add('کد: '+s.code);add('کلاس: '+s.className);add('پیشرفت: '+s.progress+'٪',true);
+ add('نمرات',true);(s.grades||[]).forEach(g=>add(g.subject+' — '+g.score+' از ۲۰ — '+(g.term||'')));
+ add('فعالیت‌ها',true);(s.activities||[]).forEach(a=>add(a.title+' — '+a.detail+' — '+a.date));
+ add('رسانه‌ها',true);(s.mediaFiles||[]).filter(m=>m.status==='published').forEach(m=>add(m.name+' ('+m.type+')'));
+ add('اینستاگرام: '+(s.instagram||'—'));add('یوتیوب: '+(s.youtube||'—'));
+ const documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paragraphs.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="850"/></w:sectPr></w:body></w:document>';
+ const contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+ const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+ const bytes=createStoredZip({'[Content_Types].xml':contentTypes,'_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':documentXml,'word/_rels/document.xml.rels':rels});
+ return new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+async function exportWord(){
+ const s=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!s)return;
+ const blob=buildDocxBlob(s),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Rozome1-'+s.code+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
 
 /* Firebase Authentication: free email/password, Google and anonymous guest.
    Replace the placeholder config with the web app config from Firebase Console. */
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_FIREBASE_PROJECT.firebaseapp.com",
-  projectId: "YOUR_FIREBASE_PROJECT_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyAe1unTEzmwxgTOa9FVSJHBLUFPeFGrB6c",
+  authDomain: "rozome-58d92.firebaseapp.com",
+  projectId: "rozome-58d92",
+  storageBucket: "rozome-58d92.firebasestorage.app",
+  messagingSenderId: "28453837978",
+  appId: "1:28453837978:web:f6d7a514d18913579fd323",
+  measurementId: "G-VHTTRR5RV7"
 };
 function firebaseReady(){
   return typeof firebase !== 'undefined' &&
@@ -209,4 +325,159 @@ async function resetEmailPassword(){
     authMessage('لینک بازیابی رمز عبور به ایمیل شما ارسال شد.');
   }catch(e){authMessage(firebaseError(e))}
 }
+
+/* Rozome 1 feature completion layer — local prototype; server security/storage still required. */
+function buildNav(){
+ const items=role==='teacher'
+ ?[['home','خانه'],['students','دانش‌آموزان'],['classes','کلاس‌ها'],['record','ثبت اطلاعات'],['social','شبکه‌های اجتماعی'],['charts','نمودارها'],['objections','اعتراض‌ها'],['search','جست‌وجو'],['reports','گزارش‌ها']]
+ :role==='student'?[['home','خانه'],['myfile','پرونده من'],['social','شبکه‌های اجتماعی'],['charts','نمودارهای من'],['complaint','اعتراض'],['search','جست‌وجو']]
+ :[['home','معرفی'],['plans','پلن‌ها'],['support','پشتیبانی']];
+ $('nav').innerHTML=items.map(([p,t])=>'<button class="'+(page===p?'active':'')+'" onclick="showPage(\''+p+'\')">'+t+'</button>').join('');
+}
+function showPage(p){
+ const allowed=role==='teacher'?['home','students','classes','record','social','charts','objections','search','reports','settings','plans','support','about','notifications']:role==='student'?['home','myfile','complaint','search','settings','plans','support','about','notifications']:['home','plans','support','about','settings'];
+ if(!allowed.includes(p))p='home';
+ page=p;buildNav();let out='';
+ if(p==='home')out=role==='teacher'?teacherHome():role==='student'?studentHome():guestHome();
+ if(p==='students')out=studentsPage();if(p==='classes')out=classesPage();if(p==='record')out=recordPage();
+ if(p==='objections')out=objectionsPage();if(p==='myfile')out=myFile();if(p==='complaint')out=complaintPage();
+ if(p==='social')out=socialPage();if(p==='charts')out=chartsPage();
+ if(p==='search')out=searchPage();if(p==='reports')out=reportsPage();if(p==='settings')out=settingsPage();
+ if(p==='plans')out=plansPage();if(p==='support')out=supportPage();
+ if(p==='notifications')out='<div class="card"><h3>اعلان‌ها</h3><p>اعلان‌های ثبت نهایی معلم و پاسخ اعتراض‌ها اینجا نمایش داده می‌شوند.</p></div>';
+ if(p==='about')out='<div class="card"><h3>درباره Rozome 1</h3><p>سامانه پرونده و عملکرد دانش‌آموزان هنرستان.</p><p>زبان‌ها: فارسی ایران، فارسی افغانستان، انگلیسی آمریکا و ترکی.</p></div>';
+ if(role!=='guest'&&p!=='home')out='<div class="card" style="margin-bottom:12px"><label for="globalPageSearch"><b>جست‌وجو در همین صفحه</b></label><input class="search" id="globalPageSearch" placeholder="عبارت موردنظر را بنویسید..." oninput="filterCurrentPage(this.value)"></div>'+out;
+ $('view').innerHTML=out;
+}
+function filterCurrentPage(value){
+ const q=String(value||'').trim().toLocaleLowerCase('fa');
+ const root=$('view');if(!root)return;
+ root.querySelectorAll('.item,.card .list > div').forEach(el=>{
+  if(el.closest('#globalPageSearch')||el.id==='globalPageSearch')return;
+  el.style.display=!q||el.textContent.toLocaleLowerCase('fa').includes(q)?'':'none';
+ });
+}
+function studentsPage(){
+ if(role!=='teacher')return '';
+ return '<div class="card"><div class="row"><h3 style="flex:1">پرونده دانش‌آموزان</h3><button class="btn" onclick="addStudent()">افزودن دانش‌آموز</button></div><input class="search" id="studentPageSearch" placeholder="جست‌وجوی نام، کد یا کلاس..." oninput="filterStudentsPage(this.value)"><div class="list" id="studentRows">'+db.students.map(s=>'<div class="item student-row"><b>'+s.name+'</b><p class="muted">'+s.code+' · '+s.className+'</p><div class="actions"><button class="btn outline" onclick="currentStudent=\''+s.id+'\';showPage(\'record\')">ثبت اطلاعات</button><button class="btn secondary" onclick="editStudent(\''+s.id+'\')">ویرایش پرونده</button></div></div>').join('')+'</div></div>';
+}
+function filterStudentsPage(q){const v=String(q||'').toLocaleLowerCase('fa');document.querySelectorAll('.student-row').forEach(el=>el.style.display=el.textContent.toLocaleLowerCase('fa').includes(v)?'':'none')}
+function editStudent(id){
+ const s=db.students.find(x=>x.id===id);if(!s)return;
+ const name=prompt('نام دانش‌آموز',s.name);if(name===null)return;
+ const code=prompt('کد دانش‌آموز',s.code);if(code===null)return;
+ const cls=prompt('نام کلاس',s.className);if(cls===null)return;
+ s.name=name.trim()||s.name;s.code=code.trim()||s.code;s.className=cls.trim()||s.className;
+ const ig=prompt('آیدی یا لینک اینستاگرام',s.instagram||'');if(ig!==null)s.instagram=ig;
+ const yt=prompt('آیدی یا لینک یوتیوب',s.youtube||'');if(yt!==null)s.youtube=yt;
+ save();showPage('students');
+}
+function classesPage(){
+ const names=[...new Set((db.students||[]).map(s=>s.className).filter(Boolean))];
+ return '<div class="card"><div class="row"><h3 style="flex:1">مدیریت کلاس‌ها</h3><button class="btn" onclick="addClass()">ایجاد کلاس</button></div><p class="muted">کلاس‌ها از پرونده دانش‌آموزان استخراج می‌شوند؛ با افزودن کلاس می‌توانید دانش‌آموزان را به آن اختصاص دهید.</p><div class="list">'+names.map(n=>'<div class="item"><b>'+n+'</b><p class="muted">'+db.students.filter(s=>s.className===n).length+' دانش‌آموز</p><button class="btn outline" onclick="renameClass(\''+n.replace(/'/g,"\'")+'\')">تغییر نام کلاس</button></div>').join('')+'</div></div>';
+}
+function addClass(){const n=prompt('نام کلاس جدید');if(!n||!n.trim())return;const student=prompt('نام دانش‌آموزی که به این کلاس اضافه شود (اختیاری)');if(student){const s=db.students.find(x=>x.name===student.trim());if(s)s.className=n.trim()}save();showPage('classes')}
+function renameClass(oldName){const n=prompt('نام جدید کلاس',oldName);if(!n||!n.trim())return;db.students.forEach(s=>{if(s.className===oldName)s.className=n.trim()});save();showPage('classes')}
+function draftList(){
+ return db.drafts.length?'<div class="list">'+db.drafts.map((d,i)=>'<div class="item"><b>'+d.title+'</b><p>'+d.detail+'</p><small>'+((db.students.find(s=>s.id===d.studentId)||{}).name||'دانش‌آموز')+'</small><p><span class="tag pending">ثبت موقت</span></p><div class="actions"><button class="btn outline" onclick="editDraft('+i+')">ویرایش</button><button class="btn" onclick="finalizeDraft('+i+')">ثبت نهایی</button><button class="btn red" onclick="deleteDraft('+i+')">حذف</button></div></div>').join('')+'</div>':'<p class="muted">ثبت موقتی وجود ندارد.</p>';
+}
+function editDraft(i){
+ const d=db.drafts[i];if(!d)return;
+ const title=prompt('ویرایش عنوان',d.title);if(title===null)return;
+ const detail=prompt('ویرایش توضیحات',d.detail);if(detail===null)return;
+ d.title=title.trim()||d.title;d.detail=detail;save();showPage('record');
+}
+function deleteDraft(i){if(!confirm('این ثبت موقت حذف شود؟'))return;db.drafts.splice(i,1);save();showPage('record')}
+function objectionsPage(){
+ if(role!=='teacher')return '';
+ return '<div class="card"><h3>صندوق اعتراض دانش‌آموزان</h3>'+ (db.complaints.length?'<div class="list">'+db.complaints.map((c,i)=>'<div class="item"><b>'+((db.students.find(s=>s.id===c.studentId)||{}).name||'دانش‌آموز')+' — '+c.item+'</b><p>'+c.text+'</p><span class="tag '+(c.status==='بررسی شد'?'final':'pending')+'">'+c.status+'</span>'+(c.response?'<p><b>پاسخ معلم:</b> '+c.response+'</p>':'')+'<div class="actions"><button class="btn" onclick="replyComplaint('+i+')">پاسخ / بررسی</button></div></div>').join('')+'</div>':'<p class="muted">اعتراضی ثبت نشده است.</p>')+'</div>';
+}
+function replyComplaint(i){const c=db.complaints[i];if(!c)return;const response=prompt('پاسخ معلم به اعتراض',c.response||'');if(response===null)return;c.response=response;c.status='بررسی شد';c.reviewedAt=new Date().toISOString();save();showPage('objections')}
+function complaintPage(){
+ const s=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!s)return '<div class="card">پرونده‌ای متصل نیست.</div>';
+ const opts=s.grades.map(g=>'<option>'+g.subject+' - نمره '+g.score+'</option>').concat(s.activities.map(a=>'<option>'+a.title+'</option>'));
+ return '<div class="card"><h3>اعتراض دانش‌آموز</h3><p>اعتراض فقط برای موارد نهایی‌شده قابل ثبت است.</p><div class="field"><label>مورد مورد اعتراض</label><select id="complaintItem">'+opts.join('')+'</select></div><div class="field"><label>توضیحات اعتراض</label><textarea id="complaintText" placeholder="دلیل اعتراض را بنویسید"></textarea></div><button class="btn" onclick="sendComplaint()">ثبت اعتراض</button><h3 style="margin-top:20px">اعتراض‌های من</h3>'+db.complaints.filter(c=>c.studentId===currentStudent).map(c=>'<div class="item"><b>'+c.item+'</b><p>'+c.text+'</p><span class="tag">'+c.status+'</span>'+(c.response?'<p><b>پاسخ معلم:</b> '+c.response+'</p>':'')+'</div>').join('')+'</div>';
+}
+const oldReportsPage=reportsPage;
+function reportsPage(){
+ const s=db.students.find(x=>x.id===currentStudent)||db.students[0];
+ return '<div class="card"><h3>گزارش عملکرد دانش‌آموز</h3><div class="field"><label>انتخاب دانش‌آموز</label><select id="reportStudent" onchange="currentStudent=this.value;showPage(\'reports\')">'+db.students.map(x=>'<option value="'+x.id+'" '+(x.id===s.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select></div><h2>'+s.name+'</h2><p>کلاس: '+s.className+' · پیشرفت فعلی: '+s.progress+'٪</p><div class="bar"><span style="width:'+s.progress+'%"></span></div><p>میانگین نمرات: '+(s.grades.length?(s.grades.reduce((a,g)=>a+Number(g.score||0),0)/s.grades.length).toFixed(1):'—')+'</p><p>تعداد فعالیت‌های مثبت: '+s.activities.filter(a=>a.kind!=='negative').length+' · نیازمند بهبود: '+s.activities.filter(a=>a.kind==='negative').length+'</p><div class="chart">'+[55,68,61,75,s.progress].map((n,i)=>'<div style="height:'+n+'%"><small>'+['مهر','آبان','آذر','دی','اکنون'][i]+'</small></div>').join('')+'</div><h3>نمرات ثبت‌شده</h3>'+s.grades.map(g=>'<div class="item">'+g.subject+' — '+g.score+' از ۲۰</div>').join('')+'<h3>فعالیت‌ها</h3>'+s.activities.map(a=>'<div class="item">'+a.title+' — '+a.detail+'</div>').join('')+'<div class="actions"><button class="btn" onclick="exportPDF()">خروجی PDF / چاپ</button><button class="btn secondary" onclick="exportWord()">خروجی Word</button></div></div>';
+}
+function myFile(){
+ const s=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!s)return '<div class="card">پرونده‌ای به این حساب متصل نشده است.</div>';
+ const media=(s.mediaFiles||[]).filter(m=>m.status==='published');
+ return '<div class="card"><div class="row"><h3 style="flex:1">پرونده و رزومه من</h3><span class="tag final">اطلاعات نهایی</span></div><h2>'+s.name+'</h2><p class="muted">کد: '+s.code+' · '+s.className+'</p><h3>نمرات</h3>'+(s.grades.length?s.grades.map(g=>'<div class="item">'+g.subject+' <b style="float:left">'+g.score+' از ۲۰</b><p class="muted">'+g.term+'</p></div>').join(''):'<p class="muted">نمره نهایی ثبت نشده است.</p>')+'<h3>فعالیت‌ها</h3>'+(s.activities.length?s.activities.map(a=>'<div class="item"><b>'+a.title+'</b> <span class="tag '+(a.kind==='negative'?'negative':'final')+'">'+(a.kind==='negative'?'نیازمند بهبود':'مثبت')+'</span><p>'+a.detail+'</p><small>'+a.date+'</small></div>').join(''):'<p class="muted">فعالیتی ثبت نشده است.</p>')+'<h3>عکس، صوت و ویدئو</h3>'+(media.length?media.map(m=>'<div class="item"><b>'+m.name+'</b><p class="muted">'+m.type+' · '+Math.ceil(m.size/1024)+' KB</p><button class="btn outline" onclick="openMedia(\''+m.id+'\')">باز کردن فایل</button></div>').join(''):'<p class="muted">رسانه‌ای پیوست نشده است.</p>')+'<p>اینستاگرام: '+(s.instagram||'—')+' · یوتیوب: '+(s.youtube||'—')+'</p><h3>پیشرفت</h3><div class="stat">'+s.progress+'٪</div><div class="bar"><span style="width:'+s.progress+'%"></span></div><div class="actions"><button class="btn" onclick="exportPDF()">خروجی PDF / چاپ</button><button class="btn secondary" onclick="exportWord()">خروجی Word</button><button class="btn outline" onclick="showPage(\'complaint\')">ثبت اعتراض</button></div></div>';
+}
+
+
+const languageTables={
+ en:{
+ 'پنل معلم':'Teacher workspace','پنل دانش‌آموز':'Student workspace','خوش آمدید، مهمان':'Welcome, guest','خانه':'Home','دانش‌آموزان':'Students','کلاس‌ها':'Classes','ثبت اطلاعات':'Add record','اعتراض‌ها':'Objections','جست‌وجو':'Search','گزارش‌ها':'Reports','پرونده من':'My portfolio','اعتراض':'Objection','معرفی':'Introduction','پلن‌ها':'Plans','پشتیبانی':'Support','تنظیمات':'Settings','خروج از حساب':'Sign out','درباره برنامه و راهنما':'About and help','ورود به حساب کاربری':'Sign in','روش ورود':'Sign-in method','ایمیل و رمز عبور':'Email and password','شماره موبایل':'Mobile number','ایمیل':'Email','رمز عبور':'Password','ورود با ایمیل':'Sign in with email','ورود با Google':'Continue with Google','ساخت حساب رایگان با ایمیل':'Create free email account','ورود به‌عنوان مهمان':'Continue as guest','فراموشی رمز عبور':'Forgot password','ورود با شماره (به‌زودی)':'Phone sign-in (coming soon)','برای ادامه، روش ورود را انتخاب کنید.':'Choose a sign-in method to continue.','سامانه پرونده و پیشرفت دانش‌آموزان هنرستان':'Student portfolio and progress system','نسخه آزمایشی':'Prototype','ثبت موقت':'Draft','ثبت نهایی':'Publish','ذخیره موقت':'Save draft','ثبت نهایی و نمایش به دانش‌آموز':'Publish for student','عنوان / درس':'Title / subject','نمره (در صورت ثبت نمره)':'Grade (if applicable)','جزئیات':'Details','انتخاب دانش‌آموز':'Select student','نوع ثبت':'Record type','فعالیت مثبت':'Positive activity','فعالیت منفی':'Improvement activity','درصد پیشرفت':'Progress percentage','گزارش و توضیحات':'Report and notes','ذخیره اطلاعات رسانه‌ای':'Save media details','عکس / صوت / ویدئو':'Photo / audio / video','لینک اینستاگرام':'Instagram link','لینک یوتیوب':'YouTube link','مدیریت کلاس‌ها':'Class management','صندوق اعتراض دانش‌آموزان':'Student objection inbox','پرونده و رزومه من':'My portfolio','نمرات':'Grades','فعالیت‌ها':'Activities','پیشرفت':'Progress','باز کردن فایل':'Open file','خروجی PDF / چاپ':'Export PDF / print','خروجی Word':'Export Word','ثبت اعتراض':'Submit objection','حالت نمایش':'Appearance','روشن':'Light','تاریک':'Dark','ذخیره تنظیمات':'Save settings','پلن رایگان':'Free plan','پلن پیشرفته':'Advanced plan','پلن آموزشی':'School plan','ارسال پیام':'Send message','موضوع':'Subject','پیام':'Message','درباره Rozome 1':'About Rozome 1'
+ },
+ tr:{
+ 'پنل معلم':'Öğretmen paneli','پنل دانش‌آموز':'Öğrenci paneli','خوش آمدید، مهمان':'Hoş geldiniz, misafir','خانه':'Ana sayfa','دانش‌آموزان':'Öğrenciler','کلاس‌ها':'Sınıflar','ثبت اطلاعات':'Kayıt ekle','اعتراض‌ها':'İtirazlar','جست‌وجو':'Ara','گزارش‌ها':'Raporlar','پرونده من':'Dosyam','اعتراض':'İtiraz','معرفی':'Tanıtım','پلن‌ها':'Planlar','پشتیبانی':'Destek','تنظیمات':'Ayarlar','خروج از حساب':'Çıkış yap','درباره برنامه و راهنما':'Hakkında ve yardım','ورود به حساب کاربری':'Hesaba giriş','روش ورود':'Giriş yöntemi','ایمیل و رمز عبور':'E-posta ve parola','شماره موبایل':'Cep telefonu','ایمیل':'E-posta','رمز عبور':'Parola','ورود با ایمیل':'E-posta ile giriş','ورود با Google':'Google ile devam et','ساخت حساب رایگان با ایمیل':'Ücretsiz hesap oluştur','ورود به‌عنوان مهمان':'Misafir olarak devam et','فراموشی رمز عبور':'Parolamı unuttum','ورود با شماره (به‌زودی)':'Telefonla giriş (yakında)','برای ادامه، روش ورود را انتخاب کنید.':'Devam etmek için giriş yöntemini seçin.','سامانه پرونده و پیشرفت دانش‌آموزان هنرستان':'Öğrenci portfolyo ve gelişim sistemi','نسخه آزمایشی':'Deneme sürümü','ثبت موقت':'Taslak','ثبت نهایی':'Yayınla','ذخیره موقت':'Taslağı kaydet','ثبت نهایی و نمایش به دانش‌آموز':'Öğrenciye yayınla','عنوان / درس':'Başlık / ders','نمره (در صورت ثبت نمره)':'Not (varsa)','جزئیات':'Ayrıntılar','انتخاب دانش‌آموز':'Öğrenci seç','نوع ثبت':'Kayıt türü','فعالیت مثبت':'Olumlu etkinlik','فعالیت منفی':'Gelişim etkinliği','درصد پیشرفت':'İlerleme yüzdesi','گزارش و توضیحات':'Rapor ve açıklamalar','ذخیره اطلاعات رسانه‌ای':'Medya bilgilerini kaydet','عکس / صوت / ویدئو':'Fotoğraf / ses / video','لینک اینستاگرام':'Instagram bağlantısı','لینک یوتیوب':'YouTube bağlantısı','مدیریت کلاس‌ها':'Sınıf yönetimi','صندوق اعتراض دانش‌آموزان':'Öğrenci itiraz kutusu','پرونده و رزومه من':'Dosyam ve portfolyom','نمرات':'Notlar','فعالیت‌ها':'Etkinlikler','پیشرفت':'İlerleme','باز کردن فایل':'Dosyayı aç','خروجی PDF / چاپ':'PDF / yazdır','خروجی Word':'Word çıktısı','ثبت اعتراض':'İtiraz gönder','حالت نمایش':'Görünüm','روشن':'Açık','تاریک':'Koyu','ذخیره تنظیمات':'Ayarları kaydet','پلن رایگان':'Ücretsiz plan','پلن پیشرفته':'Gelişmiş plan','پلن آموزشی':'Okul planı','ارسال پیام':'Mesaj gönder','موضوع':'Konu','پیام':'Mesaj','درباره Rozome 1':'Rozome 1 hakkında'
+ },
+ fa_AF:{
+ 'دانش‌آموز':'شاگرد','دانش‌آموزان':'شاگردان','معلم':'استاد','کلاس':'صنف','کلاس‌ها':'صنف‌ها','مدیریت کلاس‌ها':'مدیریت صنف‌ها','پنل معلم':'پنل استاد','پنل دانش‌آموز':'پنل شاگرد','ثبت نهایی':'ثبت قطعی','فعالیت مثبت':'فعالیت مثبت','فعالیت منفی':'فعالیت منفی','گزارش عملکرد دانش‌آموز':'گزارش کارکرد شاگرد','پرونده دانش‌آموز':'پرونده شاگرد'
+ }
+};
+let currentLanguage=localStorage.getItem('rozome1_language')||'fa_IR';
+function translateMarkup(markup){
+ const dict=languageTables[currentLanguage];if(!dict)return markup;
+ return Object.entries(dict).sort((a,b)=>b[0].length-a[0].length).reduce((out,[from,to])=>out.split(from).join(to),markup);
+}
+function setLanguage(code){
+ currentLanguage=code;localStorage.setItem('rozome1_language',code);
+ try{document.documentElement.lang=code==='en'?'en':code==='tr'?'tr':'fa';document.documentElement.dir=(code==='en'||code==='tr')?'ltr':'rtl'}catch(e){}
+ showPage(page);
+}
+const previousShowPageForLanguage=showPage;
+showPage=function(p){
+ previousShowPageForLanguage(p);
+ if($('app'))$('app').innerHTML=translateMarkup($('app').innerHTML);
+ if($('nav'))$('nav').innerHTML=translateMarkup($('nav').innerHTML);
+ if($('login'))$('login').innerHTML=translateMarkup($('login').innerHTML);
+ if($('side'))$('side').innerHTML=translateMarkup($('side').innerHTML);
+ if($('rolePill'))$('rolePill').textContent=translateMarkup(role==='teacher'?'معلم':role==='student'?'دانش‌آموز':'خوش آمدید');
+};
+function setTheme(value){if(document.body)document.body.classList.toggle('dark',value==='dark');localStorage.setItem('rozome1_theme',value)}
+if(localStorage.getItem('rozome1_theme')==='dark'&&document.body)document.body.classList.add('dark');
+function settingsPage(){
+ return '<div class="card"><h3>تنظیمات</h3><div class="field"><label>زبان برنامه</label><select id="lang" onchange="setLanguage(this.value)"><option value="fa_IR" '+(currentLanguage==='fa_IR'?'selected':'')+'>فارسی ایران</option><option value="fa_AF" '+(currentLanguage==='fa_AF'?'selected':'')+'>فارسی افغانستان</option><option value="en" '+(currentLanguage==='en'?'selected':'')+'>English (US)</option><option value="tr" '+(currentLanguage==='tr'?'selected':'')+'>Türkçe</option></select></div><div class="field"><label>حالت نمایش</label><select id="theme" onchange="setTheme(this.value)"><option value="light">روشن</option><option value="dark">تاریک</option></select></div><button class="btn" onclick="setLanguage(document.getElementById(\'lang\').value);alert(\'تنظیمات ذخیره شد.\')">ذخیره تنظیمات</button></div>';
+}
+
+
+/* Social links and data-driven student charts. */
+function socialPage(){
+ const st=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!st)return '<div class="card">پرونده‌ای وجود ندارد.</div>';
+ if(!Array.isArray(st.socialLinks))st.socialLinks=[];
+ const links=[{name:'Instagram',url:st.instagram||'',kind:'instagram'},{name:'YouTube',url:st.youtube||'',kind:'youtube'},...st.socialLinks];
+ const rows=links.filter(x=>x.url).map((x,i)=>'<div class="item"><b>'+x.name+'</b><p class="muted" dir="ltr">'+x.url+'</p><div class="actions"><a class="btn outline" href="'+x.url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer">باز کردن لینک</a>'+(role==='teacher'&&i>1?'<button class="btn red" onclick="removeSocialLink('+(i-2)+')">حذف</button>':'')+'</div></div>').join('');
+ return '<div class="card"><h3>شبکه‌های اجتماعی و نمونه‌کارها</h3>'+(role==='teacher'?'<div class="field"><label>انتخاب دانش‌آموز</label><select onchange="currentStudent=this.value;showPage(\'social\')">'+db.students.map(x=>'<option value="'+x.id+'" '+(x.id===st.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select></div>':'<p class="muted">پیوندهایی که معلم ثبت کرده است.</p>')+(rows||'<p class="muted">هنوز پیوندی ثبت نشده است.</p>')+(role==='teacher'?'<h3>افزودن شبکه یا نمونه‌کار</h3><div class="field"><label>نام شبکه / عنوان نمونه‌کار</label><input id="socialName" placeholder="مثلاً وب‌سایت شخصی یا نمونه‌کار"></div><div class="field"><label>پیوند کامل</label><input id="socialUrl" type="url" placeholder="https://..."></div><button class="btn" onclick="addSocialLink()">افزودن پیوند</button><p class="muted">پیوندها در همین نسخه روی دستگاه ذخیره می‌شوند؛ انتشار آنلاین بین دستگاه‌ها پس از اتصال پایگاه داده انجام می‌شود.</p>':'')+'</div>';
+}
+function addSocialLink(){
+ const st=db.students.find(x=>x.id===currentStudent);if(!st||role!=='teacher')return;
+ const name=$('socialName').value.trim(),raw=$('socialUrl').value.trim();let url;
+ try{url=new URL(raw)}catch(e){alert('پیوند معتبر با https:// وارد کنید.');return}
+ if(url.protocol!=='https:'){alert('فقط پیوند امن HTTPS پذیرفته می‌شود.');return}
+ if(!name){alert('عنوان پیوند را وارد کنید.');return}
+ if(!Array.isArray(st.socialLinks))st.socialLinks=[];
+ st.socialLinks.push({name,url:url.href});save();showPage('social');
+}
+function removeSocialLink(i){
+ const st=db.students.find(x=>x.id===currentStudent);if(!st||role!=='teacher'||!Array.isArray(st.socialLinks))return;
+ st.socialLinks.splice(i,1);save();showPage('social');
+}
+function chartBar(label,value,max){
+ const n=Math.max(0,Math.min(100,(Number(value)||0)/Math.max(1,max)*100));
+ return '<div class="chart-col"><div class="chart-value">'+value+'</div><div class="chart-track"><span style="height:'+n+'%"></span></div><small>'+label+'</small></div>';
+}
+function chartsPage(){
+ const st=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!st)return '<div class="card">پرونده‌ای وجود ندارد.</div>';
+ const grades=st.grades||[],activities=st.activities||[],pos=activities.filter(a=>a.kind!=='negative').length,neg=activities.filter(a=>a.kind==='negative').length;
+ const avg=grades.length?grades.reduce((n,g)=>n+Number(g.score||0),0)/grades.length:0;
+ const gradeBars=grades.length?grades.map(g=>chartBar(g.subject,Number(g.score)||0,20)).join(''):'<p class="muted">برای نمایش نمودار نمرات، ابتدا نمره نهایی ثبت شود.</p>';
+ return '<div class="card"><div class="row"><h3 style="flex:1">نمودارهای عملکرد</h3>'+(role==='teacher'?'<select onchange="currentStudent=this.value;showPage(\'charts\')">'+db.students.map(x=>'<option value="'+x.id+'" '+(x.id===st.id?'selected':'')+'>'+x.name+'</option>').join('')+'</select>':'')+'</div><p class="muted">'+st.name+' · فقط داده‌های ثبت نهایی‌شده</p><div class="grid"><div class="item"><div class="muted">میانگین نمرات</div><div class="stat">'+(grades.length?avg.toFixed(1):'—')+'</div></div><div class="item"><div class="muted">پیشرفت فعلی</div><div class="stat">'+(Number(st.progress)||0)+'٪</div></div><div class="item"><div class="muted">فعالیت‌های مثبت</div><div class="stat">'+pos+'</div></div><div class="item"><div class="muted">موارد نیازمند بهبود</div><div class="stat">'+neg+'</div></div></div><h3>نمرات هر درس (از ۲۰)</h3><div class="chart-data">'+gradeBars+'</div><h3>فعالیت‌های ثبت نهایی‌شده</h3><div class="chart-data">'+chartBar('مثبت',pos,Math.max(1,pos,neg))+chartBar('نیازمند بهبود',neg,Math.max(1,pos,neg))+'</div><h3>شاخص پیشرفت</h3><div class="bar"><span style="width:'+Math.max(0,Math.min(100,Number(st.progress)||0))+'%"></span></div><p class="muted">'+(st.progress||0)+'٪ پیشرفت ثبت‌شده توسط معلم</p></div>';
+}
+
 </script></body></html>

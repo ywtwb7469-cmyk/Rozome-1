@@ -32,7 +32,7 @@ function makeApp() {
     localStorage: { getItem: k => store.get(k) || null, setItem: (k,v) => store.set(k,v) },
     alert: () => {}, prompt: () => null, confirm: () => true,
     window: { print() {} }, URL: { createObjectURL: () => 'blob:test', revokeObjectURL() {} },
-    Blob, Date, console
+    Blob, TextEncoder, Date, console
   };
   vm.createContext(context);
   vm.runInContext(source, context);
@@ -100,3 +100,72 @@ test('student objection is stored against the selected student', () => {
   assert.equal(vm.runInContext('db.complaints.length', c), 1);
   assert.equal(vm.runInContext('db.complaints[0].studentId', c), 's1');
 });
+
+
+test('teacher can open class management and objection inbox', () => {
+  const { context: c, el } = makeApp();
+  vm.runInContext("role = 'teacher'", c);
+  c.showPage('classes');
+  assert.match(el('view').innerHTML, /مدیریت کلاس‌ها/);
+  c.showPage('objections');
+  assert.match(el('view').innerHTML, /صندوق اعتراض دانش‌آموزان/);
+});
+
+test('teacher can delete a draft without publishing it', () => {
+  const { context: c } = makeApp();
+  vm.runInContext("role = 'teacher'; db.drafts.push({studentId:'s1',type:'grade',title:'پیش‌نویس حذف',detail:'',score:12,status:'draft'})", c);
+  c.deleteDraft(0);
+  assert.equal(vm.runInContext("db.drafts.some(d => d.title === 'پیش‌نویس حذف')", c), false);
+  assert.equal(vm.runInContext("db.students[0].grades.some(g => g.subject === 'پیش‌نویس حذف')", c), false);
+});
+
+test('teacher objection review stores a response and resolved state', () => {
+  const { context: c } = makeApp();
+  vm.runInContext("role = 'teacher'; db.complaints.push({studentId:'s1',item:'ریاضی',text:'بررسی شود',status:'در انتظار بررسی'})", c);
+  vm.runInContext("globalThis.prompt = () => 'پاسخ معلم'", c);
+  c.replyComplaint(0);
+  assert.equal(vm.runInContext("db.complaints[0].response", c), 'پاسخ معلم');
+  assert.equal(vm.runInContext("db.complaints[0].status", c), 'بررسی شد');
+});
+
+// Regression coverage for the latest navigation and workflow fixes.
+
+test('English and Dari interface language choices are persisted and applied', () => {
+  const { context: c, el } = makeApp();
+  vm.runInContext("role = 'teacher'", c);
+  c.setLanguage('en');
+  assert.equal(vm.runInContext("localStorage.getItem('rozome1_language')", c), 'en');
+  assert.equal(c.translateMarkup('خانه'), 'Home');
+  c.setLanguage('fa_AF');
+  assert.equal(vm.runInContext("localStorage.getItem('rozome1_language')", c), 'fa_AF');
+  assert.equal(c.translateMarkup('دانش‌آموزان'), 'شاگردان');
+});
+
+test('theme preference is saved locally', () => {
+  const { context: c } = makeApp();
+  c.setTheme('dark');
+  assert.equal(vm.runInContext("localStorage.getItem('rozome1_theme')", c), 'dark');
+});
+
+test('media remains hidden from student until its linked draft is published', () => {
+  const { context: c, el } = makeApp();
+  vm.runInContext("role='teacher'; db.students[0].mediaFiles=[{id:'m1',name:'project.jpg',type:'image/jpeg',size:1200,status:'draft'}]", c);
+  el('recStudent').value='s1';el('recType').value='activity';el('recTitle').value='پروژه تصویری';el('recDetail').value='نمونه';
+  c.saveRecord(false);
+  assert.equal(vm.runInContext("db.students[0].mediaFiles[0].status",c),'draft');
+  c.finalizeDraft(0);
+  assert.equal(vm.runInContext("db.students[0].mediaFiles[0].status",c),'published');
+  vm.runInContext("role='student';currentStudent='s1'",c);
+  assert.match(c.myFile(),/project.jpg/);
+});
+
+test('Word export is a DOCX ZIP package, not an HTML file with a DOC suffix', async () => {
+  const { context: c } = makeApp();
+  const blob = c.buildDocxBlob(vm.runInContext('db.students[0]', c));
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  assert.equal(bytes[0], 0x50);
+  assert.equal(bytes[1], 0x4b);
+  assert.match(blob.type, /wordprocessingml\.document/);
+});
+
+// Regression run includes media publication and DOCX package coverage.

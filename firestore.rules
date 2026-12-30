@@ -1,22 +1,69 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // A user may create only their own pending profile.
-    // Only a trusted school operator using the Firebase Console/Admin SDK
-    // should assign the teacher or student role.
-    match /users/{userId} {
-      allow create: if request.auth != null
-        && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isTeacher(schoolId, classId) {
+      return signedIn() && me().role == 'teacher'
+        && me().schoolId == schoolId && classId in me().classIds;
+    }
+    function isStudent(schoolId, studentId) {
+      return signedIn() && me().role == 'student'
+        && me().schoolId == schoolId && me().studentId == studentId;
+    }
+    function studentClass(schoolId, studentId) {
+      return get(/databases/$(database)/documents/schools/$(schoolId)/students/$(studentId)).data.classId;
+    }
+    function teacherForStudent(schoolId, studentId) {
+      return isTeacher(schoolId, studentClass(schoolId, studentId));
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email','displayName','role','createdAt'])
         && request.resource.data.role == 'pending';
-      allow read: if request.auth != null && request.auth.uid == userId;
+      allow read: if signedIn() && request.auth.uid == uid;
       allow update, delete: if false;
     }
 
-    // No student records, grades, activities, objections or media are exposed
-    // until dedicated server-enforced rules and data models are implemented.
-    match /{document=**} {
-      allow read, write: if false;
+    match /schools/{schoolId}/classes/{classId} {
+      allow read: if isTeacher(schoolId, classId)
+        || (signedIn() && me().role == 'student'
+            && me().schoolId == schoolId && me().classId == classId);
+      allow write: if false;
     }
+
+    match /schools/{schoolId}/students/{studentId} {
+      allow read: if isStudent(schoolId, studentId) || teacherForStudent(schoolId, studentId);
+      allow create, update, delete: if teacherForStudent(schoolId, studentId);
+    }
+
+    match /schools/{schoolId}/students/{studentId}/records/{recordId} {
+      allow read: if teacherForStudent(schoolId, studentId)
+        || (isStudent(schoolId, studentId) && resource.data.status == 'published');
+      allow create: if teacherForStudent(schoolId, studentId)
+        && request.resource.data.status in ['draft','published']
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if teacherForStudent(schoolId, studentId)
+        && resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title','detail','score','status','updatedAt','publishedAt','mediaIds']);
+      allow delete: if teacherForStudent(schoolId, studentId)
+        && resource.data.status == 'draft'
+        && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /schools/{schoolId}/students/{studentId}/objections/{objectionId} {
+      allow read: if isStudent(schoolId, studentId) || teacherForStudent(schoolId, studentId);
+      allow create: if isStudent(schoolId, studentId)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'open';
+      allow update: if teacherForStudent(schoolId, studentId)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status','teacherResponse','reviewedAt']);
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
   }
 }
