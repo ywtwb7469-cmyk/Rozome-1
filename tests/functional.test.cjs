@@ -127,3 +127,5 @@ test('teacher objection review stores a response and resolved state', () => {
   assert.equal(vm.runInContext("db.complaints[0].response", c), 'پاسخ معلم');
   assert.equal(vm.runInContext("db.complaints[0].status", c), 'بررسی شد');
 });
+
+// Regression coverage for the latest navigation and workflow fixes.
