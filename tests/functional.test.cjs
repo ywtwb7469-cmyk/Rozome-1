@@ -46,11 +46,11 @@ test('teacher draft stays unpublished until teacher finalizes it', () => {
   el('recTitle').value = 'آزمون عملکردی'; el('recScore').value = '18';
   el('recDetail').value = 'آزمون آزمایشی';
   c.saveRecord(false);
-  assert.equal(c.db.drafts.length, 1);
-  assert.equal(c.db.students[0].grades.some(g => g.subject === 'آزمون عملکردی'), false);
+  assert.equal(vm.runInContext('db.drafts.length', c), 1);
+  assert.equal(vm.runInContext("db.students[0].grades.some(g => g.subject === 'آزمون عملکردی')", c), false);
   c.finalizeDraft(0);
   assert.equal(c.db.drafts.length, 0);
-  assert.equal(c.db.students[0].grades.some(g => g.subject === 'آزمون عملکردی' && g.score === 18), true);
+  assert.equal(vm.runInContext("db.students[0].grades.some(g => g.subject === 'آزمون عملکردی' && g.score === 18)", c), true);
   c.role = 'student';
   assert.match(c.myFile(), /آزمون عملکردی/);
 });
@@ -58,7 +58,7 @@ test('teacher draft stays unpublished until teacher finalizes it', () => {
 test('direct navigation cannot expose teacher-only pages to student or guest', () => {
   const { context: c, el } = makeApp();
   c.role = 'student'; c.showPage('record');
-  assert.equal(c.page, 'home');
+  assert.equal(vm.runInContext('page', c), 'home');
   c.role = 'guest'; c.showPage('myfile');
   assert.equal(c.page, 'home');
   c.showPage('students');
@@ -88,7 +88,7 @@ test('invalid grade is rejected and not published', () => {
   el('recStudent').value = 's1'; el('recType').value = 'grade';
   el('recTitle').value = 'نمره نامعتبر'; el('recScore').value = '25';
   c.saveRecord(true);
-  assert.equal(c.db.students[0].grades.some(g => g.subject === 'نمره نامعتبر'), false);
+  assert.equal(vm.runInContext("db.students[0].grades.some(g => g.subject === 'نمره نامعتبر')", c), false);
 });
 
 test('student objection is stored against the selected student', () => {
@@ -97,6 +97,6 @@ test('student objection is stored against the selected student', () => {
   el('complaintText').value = 'لطفاً نمره بررسی شود';
   el('complaintItem').value = 'ریاضی - نمره ۱۸';
   c.sendComplaint();
-  assert.equal(c.db.complaints.length, 1);
-  assert.equal(c.db.complaints[0].studentId, 's1');
+  assert.equal(vm.runInContext('db.complaints.length', c), 1);
+  assert.equal(vm.runInContext('db.complaints[0].studentId', c), 's1');
 });
