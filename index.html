@@ -17,7 +17,7 @@
 <main class="wrap">
 <section id="login" class="login">
  <div class="hero" style="text-align:center"><div class="logo">🎓</div><h1>رزومه ۱ | Rozome 1</h1><p>پرونده و سنجش عملکرد دانش‌آموزان هنرستان</p></div>
- <div class="card"><h2>ورود به نرم‌افزار</h2><div class="field"><label>روش ورود</label><select id="loginMethod" onchange="switchLogin()"><option value="email">ایمیل و رمز عبور</option><option value="phone">شماره موبایل</option></select></div><div class="field"><label id="loginLabel">ایمیل</label><input id="loginId" type="email" placeholder="name@example.com" autocomplete="username"></div><div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password"></div><div class="actions"><button class="btn" onclick="emailSignIn()">ورود با ایمیل</button><button class="btn secondary" onclick="googleSignIn()">ورود با Google</button></div><div class="actions"><button class="btn outline" onclick="register()">ساخت حساب رایگان با ایمیل</button><button class="btn gold" onclick="guest()">ورود به‌عنوان مهمان</button></div><p id="authMessage" class="notice">ورود با ایمیل، Google و مهمان از مسیر رایگان Firebase قابل راه‌اندازی است. برای شماره موبایل، ورود بدون پیامک هنوز به سرویس امن جداگانه نیاز دارد؛ شماره تأییدنشده را حساب تأییدشده حساب نمی‌کنیم.</p><details style="margin-top:14px"><summary>حالت آزمایشی رابط (بدون حساب واقعی)</summary><p class="muted">فقط برای تست نمایشی؛ این دکمه‌ها احراز هویت واقعی نیستند.</p><div class="actions"><button class="btn outline" onclick="demoLogin('student')">نمایش پنل دانش‌آموز</button><button class="btn outline" onclick="demoLogin('teacher')">نمایش پنل معلم</button></div></details></div>
+ <div class="card"><h2>ورود به نرم‌افزار</h2><div class="field"><label>روش ورود</label><select id="loginMethod" onchange="switchLogin()"><option value="email">ایمیل و رمز عبور</option><option value="phone">شماره موبایل</option></select></div><div class="field"><label id="loginLabel">ایمیل</label><input id="loginId" type="email" placeholder="name@example.com" autocomplete="username"></div><div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password"></div><div class="actions"><button id="primaryAuthButton" class="btn" onclick="emailSignIn()">ورود با ایمیل</button><button class="btn secondary" onclick="googleSignIn()">ورود با Google</button></div><div class="actions"><button id="registerButton" class="btn outline" onclick="register()">ساخت حساب رایگان با ایمیل</button><button class="btn gold" onclick="guest()">ورود به‌عنوان مهمان</button><button class="btn outline" onclick="resetEmailPassword()">فراموشی رمز عبور</button></div><p id="authMessage" class="notice">ورود با ایمیل، Google و مهمان از مسیر رایگان Firebase قابل راه‌اندازی است. برای شماره موبایل، ورود بدون پیامک هنوز به سرویس امن جداگانه نیاز دارد؛ شماره تأییدنشده را حساب تأییدشده حساب نمی‌کنیم.</p><details style="margin-top:14px"><summary>حالت آزمایشی رابط (بدون حساب واقعی)</summary><p class="muted">فقط برای تست نمایشی؛ این دکمه‌ها احراز هویت واقعی نیستند.</p><div class="actions"><button class="btn outline" onclick="demoLogin('student')">نمایش پنل دانش‌آموز</button><button class="btn outline" onclick="demoLogin('teacher')">نمایش پنل معلم</button></div></details></div>
 </section>
 <section id="app" class="hidden">
  <div class="hero"><h1 id="welcome">سلام 👋</h1><p id="subtitle">پرونده‌ها و گزارش‌های آموزشی</p><div class="row"><span class="pill" id="modePill"></span><span class="pill">نسخه آزمایشی</span></div></div>
@@ -95,6 +95,8 @@ function authMessage(message){
 }
 function switchLogin(){
   const phone=$('loginMethod').value==='phone';
+  if($('primaryAuthButton')) $('primaryAuthButton').textContent=phone?'ورود با شماره (غیرفعال)':'ورود با ایمیل';
+  if($('registerButton')) $('registerButton').textContent=phone?'ثبت‌نام با شماره (غیرفعال)':'ساخت حساب رایگان با ایمیل';
   $('loginLabel').textContent=phone?'شماره موبایل':'ایمیل';
   $('loginId').type=phone?'tel':'email';
   $('loginId').placeholder=phone?'مثلاً 09xxxxxxxxx':'name@example.com';
@@ -196,4 +198,15 @@ async function logout(){
   }).catch(e=>authMessage(firebaseError(e)));
 })();
 
+
+async function resetEmailPassword(){
+  if($('loginMethod').value==='phone'){authMessage('بازیابی حساب با شماره در این نسخه فعال نیست.');return}
+  if(!initFirebase()){authMessage('ابتدا تنظیمات Firebase را طبق README وارد کنید.');return}
+  const email=$('loginId').value.trim();
+  if(!email){authMessage('ابتدا ایمیل حساب را وارد کنید.');return}
+  try{
+    await firebase.auth().sendPasswordResetEmail(email);
+    authMessage('لینک بازیابی رمز عبور به ایمیل شما ارسال شد.');
+  }catch(e){authMessage(firebaseError(e))}
+}
 </script></body></html>
