@@ -17,7 +17,7 @@ Deploy `firestore.rules` and `storage.rules` only after reviewing the data model
 ## Required project-owner setup
 1. Create/choose a Firebase project and register the web app.
 2. Enable Email/Password and Google sign-in. Anonymous guest access must remain isolated from school data.
-3. Enable Firestore and Storage; deploy the rules in this repository.
+3. Enable Firestore and Storage; from the project root, run `firebase deploy --only firestore:rules,storage` (the included `firebase.json` maps both rules files). Before deployment, run the rules in the Firebase Emulator Suite and review access tests.
 4. Configure the app's Firebase web config in GitHub Actions secrets or a separate untracked config file. Never commit service-account credentials.
 5. Provision teacher/student roles and class/student relationships through a trusted Admin SDK process. Never let a user select or edit their own role.
 6. Test cross-student reads, draft visibility, class boundaries, objection writes, upload MIME/size limits and account deletion before any real use.
