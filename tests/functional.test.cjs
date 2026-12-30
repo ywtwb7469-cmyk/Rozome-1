@@ -32,7 +32,7 @@ function makeApp() {
     localStorage: { getItem: k => store.get(k) || null, setItem: (k,v) => store.set(k,v) },
     alert: () => {}, prompt: () => null, confirm: () => true,
     window: { print() {} }, URL: { createObjectURL: () => 'blob:test', revokeObjectURL() {} },
-    Blob, Date, console
+    Blob, TextEncoder, Date, console
   };
   vm.createContext(context);
   vm.runInContext(source, context);
@@ -157,4 +157,13 @@ test('media remains hidden from student until its linked draft is published', ()
   assert.equal(vm.runInContext("db.students[0].mediaFiles[0].status",c),'published');
   vm.runInContext("role='student';currentStudent='s1'",c);
   assert.match(c.myFile(),/project.jpg/);
+});
+
+test('Word export is a DOCX ZIP package, not an HTML file with a DOC suffix', async () => {
+  const { context: c } = makeApp();
+  const blob = c.buildDocxBlob(vm.runInContext('db.students[0]', c));
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  assert.equal(bytes[0], 0x50);
+  assert.equal(bytes[1], 0x4b);
+  assert.match(blob.type, /wordprocessingml\.document/);
 });
