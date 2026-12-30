@@ -437,6 +437,7 @@ showPage=function(p){
  if($('rolePill'))$('rolePill').textContent=translateMarkup(role==='teacher'?'معلم':role==='student'?'دانش‌آموز':'خوش آمدید');
 };
 function setTheme(value){if(document.body)document.body.classList.toggle('dark',value==='dark');localStorage.setItem('rozome1_theme',value)}
+if(localStorage.getItem('rozome1_theme')==='dark'&&document.body)document.body.classList.add('dark');
 function settingsPage(){
  return '<div class="card"><h3>تنظیمات</h3><div class="field"><label>زبان برنامه</label><select id="lang" onchange="setLanguage(this.value)"><option value="fa_IR" '+(currentLanguage==='fa_IR'?'selected':'')+'>فارسی ایران</option><option value="fa_AF" '+(currentLanguage==='fa_AF'?'selected':'')+'>فارسی افغانستان</option><option value="en" '+(currentLanguage==='en'?'selected':'')+'>English (US)</option><option value="tr" '+(currentLanguage==='tr'?'selected':'')+'>Türkçe</option></select></div><div class="field"><label>حالت نمایش</label><select id="theme" onchange="setTheme(this.value)"><option value="light">روشن</option><option value="dark">تاریک</option></select></div><button class="btn" onclick="setLanguage(document.getElementById(\'lang\').value);alert(\'تنظیمات ذخیره شد.\')">ذخیره تنظیمات</button></div>';
 }
