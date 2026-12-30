@@ -232,24 +232,26 @@ async function resetEmailPassword(){
 }
 
 /* Rozome 1 feature completion layer — local prototype; server security/storage still required. */
-const baseShowPage=showPage;
 function buildNav(){
  const items=role==='teacher'
  ?[['home','خانه'],['students','دانش‌آموزان'],['classes','کلاس‌ها'],['record','ثبت اطلاعات'],['objections','اعتراض‌ها'],['search','جست‌وجو'],['reports','گزارش‌ها']]
  :role==='student'?[['home','خانه'],['myfile','پرونده من'],['complaint','اعتراض'],['search','جست‌وجو']]
  :[['home','معرفی'],['plans','پلن‌ها'],['support','پشتیبانی']];
- $('nav').innerHTML=items.map(([p,t])=>'<button class="'+(page===p?'active':'')+'" onclick="showPage(\''+p+'\')">'+t+'</button>').join('');
+ $('nav').innerHTML=items.map(([p,t])=>'<button class="'+(page===p?'active':'')+'" onclick="showPage(\\''+p+'\\')">'+t+'</button>').join('');
 }
 function showPage(p){
  const allowed=role==='teacher'?['home','students','classes','record','objections','search','reports','settings','plans','support','about','notifications']:role==='student'?['home','myfile','complaint','search','settings','plans','support','about','notifications']:['home','plans','support','about','settings'];
  if(!allowed.includes(p))p='home';
- if(p==='classes'||p==='objections'){
-  baseShowPage('home');page=p;buildNav();$('view').innerHTML=p==='classes'?classesPage():objectionsPage();
- }else baseShowPage(p);
- if(role!=='guest' && p!=='home'){
-  const v=$('view');
-  if(v) v.innerHTML='<div class="card" style="margin-bottom:12px"><label for="globalPageSearch"><b>جست‌وجو در همین صفحه</b></label><input class="search" id="globalPageSearch" placeholder="عبارت موردنظر را بنویسید..." oninput="filterCurrentPage(this.value)"></div>'+v.innerHTML;
- }
+ page=p;buildNav();let out='';
+ if(p==='home')out=role==='teacher'?teacherHome():role==='student'?studentHome():guestHome();
+ if(p==='students')out=studentsPage();if(p==='classes')out=classesPage();if(p==='record')out=recordPage();
+ if(p==='objections')out=objectionsPage();if(p==='myfile')out=myFile();if(p==='complaint')out=complaintPage();
+ if(p==='search')out=searchPage();if(p==='reports')out=reportsPage();if(p==='settings')out=settingsPage();
+ if(p==='plans')out=plansPage();if(p==='support')out=supportPage();
+ if(p==='notifications')out='<div class="card"><h3>اعلان‌ها</h3><p>اعلان‌های ثبت نهایی معلم و پاسخ اعتراض‌ها اینجا نمایش داده می‌شوند.</p></div>';
+ if(p==='about')out='<div class="card"><h3>درباره Rozome 1</h3><p>سامانه پرونده و عملکرد دانش‌آموزان هنرستان.</p><p>زبان‌ها: فارسی ایران، فارسی افغانستان، انگلیسی آمریکا و ترکی.</p></div>';
+ if(role!=='guest'&&p!=='home')out='<div class="card" style="margin-bottom:12px"><label for="globalPageSearch"><b>جست‌وجو در همین صفحه</b></label><input class="search" id="globalPageSearch" placeholder="عبارت موردنظر را بنویسید..." oninput="filterCurrentPage(this.value)"></div>'+out;
+ $('view').innerHTML=out;
 }
 function filterCurrentPage(value){
  const q=String(value||'').trim().toLocaleLowerCase('fa');
