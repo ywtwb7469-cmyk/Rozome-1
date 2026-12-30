@@ -142,7 +142,41 @@ function plansPage(){return '<div class="grid"><div class="card"><h3>پلن را
 function supportPage(){return '<div class="card"><h3>پشتیبانی</h3><div class="field"><label>موضوع</label><input id="supTitle"></div><div class="field"><label>پیام</label><textarea id="supText"></textarea></div><button class="btn" onclick="sendSupport()">ارسال پیام</button><p class="muted">ارسال آنلاین پیام پس از راه‌اندازی سرویس پشتیبانی فعال می‌شود؛ در این نسخه پیام در همین مرورگر ذخیره می‌شود.</p></div>'}
 function sendSupport(){db.support.push({title:$('supTitle').value,text:$('supText').value});save();alert('پیام در نسخه آزمایشی ذخیره شد.')}
 function exportPDF(){window.print()}
-async function exportWord(){let s=db.students.find(x=>x.id===currentStudent)||db.students[0];let html='<html><meta charset="utf-8"><body dir="rtl"><h1>پرونده '+s.name+'</h1><p>کد: '+s.code+'</p><h2>نمرات</h2><ul>'+s.grades.map(g=>'<li>'+g.subject+': '+g.score+'</li>').join('')+'</ul><h2>فعالیت‌ها</h2><ul>'+s.activities.map(a=>'<li>'+a.title+' - '+a.detail+'</li>').join('')+'</ul><p>پیشرفت: '+s.progress+'%</p></body></html>';let blob=new Blob(['\ufeff',html],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Rozome1-'+s.code+'.doc';a.click();URL.revokeObjectURL(a.href)}
+function xmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function crc32(bytes){let crc=0xffffffff;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^0xffffffff)>>>0}
+function joinBytes(parts){const total=parts.reduce((n,p)=>n+p.length,0),out=new Uint8Array(total);let offset=0;for(const p of parts){out.set(p,offset);offset+=p.length}return out}
+function createStoredZip(files){
+ const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+ for(const [name,content] of Object.entries(files)){
+  const filename=enc.encode(name),data=enc.encode(content),crc=crc32(data);
+  const local=new Uint8Array(30+filename.length+data.length),lv=new DataView(local.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0,true);lv.setUint16(8,0,true);lv.setUint16(10,0,true);lv.setUint16(12,0,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,filename.length,true);lv.setUint16(28,0,true);local.set(filename,30);local.set(data,30+filename.length);locals.push(local);
+  const central=new Uint8Array(46+filename.length),cv=new DataView(central.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0,true);cv.setUint16(10,0,true);cv.setUint16(12,0,true);cv.setUint16(14,0,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,filename.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);central.set(filename,46);centrals.push(central);offset+=local.length;
+ }
+ const centralBytes=joinBytes(centrals),localBytes=joinBytes(locals),end=new Uint8Array(22),ev=new DataView(end.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralBytes.length,true);ev.setUint32(16,localBytes.length,true);ev.setUint16(20,0,true);
+ return joinBytes([localBytes,centralBytes,end]);
+}
+function buildDocxBlob(s){
+ const paragraphs=[];
+ const add=(text,bold=false)=>paragraphs.push('<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr>'+(bold?'<w:b/>':'')+'</w:rPr><w:t xml:space="preserve">'+xmlEscape(text)+'</w:t></w:r></w:p>');
+ add('پرونده و رزومه دانش‌آموز',true);add('نام: '+s.name);add('کد: '+s.code);add('کلاس: '+s.className);add('پیشرفت: '+s.progress+'٪',true);
+ add('نمرات',true);(s.grades||[]).forEach(g=>add(g.subject+' — '+g.score+' از ۲۰ — '+(g.term||'')));
+ add('فعالیت‌ها',true);(s.activities||[]).forEach(a=>add(a.title+' — '+a.detail+' — '+a.date));
+ add('رسانه‌ها',true);(s.mediaFiles||[]).filter(m=>m.status==='published').forEach(m=>add(m.name+' ('+m.type+')'));
+ add('اینستاگرام: '+(s.instagram||'—'));add('یوتیوب: '+(s.youtube||'—'));
+ const documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paragraphs.join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="850"/></w:sectPr></w:body></w:document>';
+ const contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+ const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+ const bytes=createStoredZip({'[Content_Types].xml':contentTypes,'_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':documentXml,'word/_rels/document.xml.rels':rels});
+ return new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+async function exportWord(){
+ const s=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!s)return;
+ const blob=buildDocxBlob(s),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Rozome1-'+s.code+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
 
 /* Firebase Authentication: free email/password, Google and anonymous guest.
    Replace the placeholder config with the web app config from Firebase Console. */
