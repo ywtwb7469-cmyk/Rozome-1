@@ -2,17 +2,26 @@ name: Rozome 1 checks
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - redesign-and-features
   pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: rozome-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   smoke-tests:
+    name: Syntax and application regression tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -20,5 +29,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run application smoke tests
-        run: node --test tests/*.test.cjs
+      - name: Run application tests
+        run: npm test
