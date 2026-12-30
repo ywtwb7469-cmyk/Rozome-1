@@ -146,3 +146,15 @@ test('theme preference is saved locally', () => {
   c.setTheme('dark');
   assert.equal(vm.runInContext("localStorage.getItem('rozome1_theme')", c), 'dark');
 });
+
+test('media remains hidden from student until its linked draft is published', () => {
+  const { context: c, el } = makeApp();
+  vm.runInContext("role='teacher'; db.students[0].mediaFiles=[{id:'m1',name:'project.jpg',type:'image/jpeg',size:1200,status:'draft'}]", c);
+  el('recStudent').value='s1';el('recType').value='activity';el('recTitle').value='پروژه تصویری';el('recDetail').value='نمونه';
+  c.saveRecord(false);
+  assert.equal(vm.runInContext("db.students[0].mediaFiles[0].status",c),'draft');
+  c.finalizeDraft(0);
+  assert.equal(vm.runInContext("db.students[0].mediaFiles[0].status",c),'published');
+  vm.runInContext("role='student';currentStudent='s1'",c);
+  assert.match(c.myFile(),/project.jpg/);
+});
