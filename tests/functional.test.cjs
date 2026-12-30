@@ -167,3 +167,5 @@ test('Word export is a DOCX ZIP package, not an HTML file with a DOC suffix', as
   assert.equal(bytes[1], 0x4b);
   assert.match(blob.type, /wordprocessingml\.document/);
 });
+
+// Regression run includes media publication and DOCX package coverage.
