@@ -74,9 +74,24 @@ function studentsPage(){if(role!=='teacher')return '';return '<div class="card">
 function addStudent(){let name=prompt('نام دانش‌آموز؟');if(!name)return;db.students.push({id:'s'+Date.now(),name,code:'-',className:'-',grades:[],activities:[],progress:0,photo:'',audio:[],video:[],images:[],instagram:'',youtube:''});save();showPage('students')}
 function recordPage(){if(role!=='teacher')return '';return '<div class="card"><h3>ثبت اطلاعات دانش‌آموز</h3><div class="field"><label>انتخاب دانش‌آموز</label><select id="recStudent">'+db.students.map(s=>'<option value="'+s.id+'">'+s.name+'</option>').join('')+'</select></div><div class="field"><label>نوع ثبت</label><select id="recType"><option value="grade">نمره</option><option value="activity">فعالیت مثبت</option><option value="negative">فعالیت منفی</option><option value="progress">درصد پیشرفت</option><option value="note">گزارش و توضیحات</option></select></div><div class="field"><label>عنوان / درس</label><input id="recTitle" placeholder="عنوان یا نام درس"></div><div class="field"><label>نمره (در صورت ثبت نمره)</label><input id="recScore" type="number" min="0" max="20" placeholder="۰ تا ۲۰"></div><div class="field"><label>جزئیات</label><textarea id="recDetail"></textarea></div><div class="notice">ثبت موقت فقط برای معلم قابل مشاهده است. ثبت نهایی پس از تأیید، برای دانش‌آموز نمایش داده می‌شود.</div><div class="actions"><button class="btn outline" onclick="saveRecord(false)">ذخیره موقت</button><button class="btn" onclick="saveRecord(true)">ثبت نهایی و نمایش به دانش‌آموز</button></div></div><div class="card" style="margin-top:14px"><h3>فایل و اطلاعات تکمیلی</h3><div class="field"><label>عکس / صوت / ویدئو</label><input id="mediaFile" type="file" accept="image/*,audio/*,video/*"></div><div class="field"><label>لینک اینستاگرام</label><input id="ig" placeholder="https://instagram.com/..."></div><div class="field"><label>لینک یوتیوب</label><input id="yt" placeholder="https://youtube.com/..."></div><button class="btn secondary" onclick="saveMedia()">ذخیره اطلاعات رسانه‌ای</button></div><div class="card" style="margin-top:14px"><h3>ثبت‌های موقت</h3>'+draftList()+'</div>'}
 function draftList(){return db.drafts.length?'<div class="list">'+db.drafts.map((d,i)=>'<div class="item"><b>'+d.title+'</b><p>'+d.detail+'</p><span class="tag pending">موقت</span> <button class="btn" onclick="finalizeDraft('+i+')">ثبت نهایی</button></div>').join('')+'</div>':'<p class="muted">موردی وجود ندارد.</p>'}
-function saveRecord(final){let s=db.students.find(x=>x.id===$('recStudent').value),type=$('recType').value,title=$('recTitle').value.trim(),detail=$('recDetail').value.trim(),score=Number($('recScore').value);if(!title){alert('عنوان را وارد کنید');return}let d={studentId:s.id,type,title,detail,score,date:new Date().toLocaleDateString('fa-IR'),status:final?'final':'draft'};if(type==='grade'&&(!Number.isFinite(score)||score<0||score>20)){alert('نمره باید بین ۰ تا ۲۰ باشد');return}if(final)applyRecord(d);else db.drafts.push(d);save();alert(final?'ثبت نهایی شد و در پرونده دانش‌آموز نمایش داده می‌شود.':'به‌صورت موقت ذخیره شد و فقط برای معلم قابل مشاهده است.');showPage('record')}
+function publishStudentMedia(studentId,ids){
+ const s=db.students.find(x=>x.id===studentId);if(!s)return;
+ s.mediaFiles=s.mediaFiles||[];
+ s.mediaFiles.forEach(m=>{if((!ids||ids.includes(m.id))&&m.status==='draft'){m.status='published';m.publishedAt=new Date().toISOString()}});
+}
+function saveRecord(final){
+ const s=db.students.find(x=>x.id===$('recStudent').value);if(!s)return;
+ const type=$('recType').value,title=$('recTitle').value.trim(),detail=$('recDetail').value.trim(),score=Number($('recScore').value);
+ if(!title){alert('عنوان را وارد کنید');return}
+ if(type==='grade'&&(!Number.isFinite(score)||score<0||score>20)){alert('نمره باید بین ۰ تا ۲۰ باشد');return}
+ const mediaIds=(s.mediaFiles||[]).filter(m=>m.status==='draft').map(m=>m.id);
+ const d={studentId:s.id,type,title,detail,score,date:new Date().toLocaleDateString('fa-IR'),status:final?'published':'draft',mediaIds};
+ if(final){applyRecord(d);publishStudentMedia(s.id,mediaIds)}else db.drafts.push(d);
+ save();alert(final?'ثبت نهایی شد؛ اطلاعات و رسانه‌های پیوست‌شده برای دانش‌آموز قابل مشاهده‌اند.':'به‌صورت موقت ذخیره شد و فقط برای معلم قابل مشاهده است.');
+ showPage('record');
+}
 function applyRecord(d){let s=db.students.find(x=>x.id===d.studentId);if(!s)return;if(d.type==='grade')s.grades.push({subject:d.title,score:d.score,term:'ثبت نهایی'});else if(d.type==='activity'||d.type==='negative')s.activities.push({title:d.title,kind:d.type==='negative'?'negative':'positive',date:d.date,detail:d.detail,status:'final'});else if(d.type==='progress')s.progress=Math.max(0,Math.min(100,Number(d.score)||s.progress));else s.activities.push({title:d.title,kind:'positive',date:d.date,detail:d.detail,status:'final'})}
-function finalizeDraft(i){let d=db.drafts.splice(i,1)[0];d.status='final';applyRecord(d);save();showPage('record');alert('ثبت نهایی شد.')}
+function finalizeDraft(i){let d=db.drafts.splice(i,1)[0];if(!d)return;d.status='published';applyRecord(d);publishStudentMedia(d.studentId,d.mediaIds);save();showPage('record');alert('ثبت نهایی شد.')}
 let mediaDatabasePromise;
 function openMediaDatabase(){
  if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB در این مرورگر در دسترس نیست.'));
@@ -110,7 +125,7 @@ async function saveMedia(){
  if(f){
   if(!/^(image|audio|video)\//.test(f.type)){alert('فقط فایل عکس، صوت یا ویدئو مجاز است.');return}
   if(f.size>50*1024*1024){alert('حجم هر فایل باید کمتر از ۵۰ مگابایت باشد.');return}
-  try{const meta=await storeMediaFile(f);s.mediaFiles=s.mediaFiles||[];s.mediaFiles.push(meta);const key=f.type.startsWith('image/')?'images':f.type.startsWith('audio/')?'audio':'video';s[key]=s[key]||[];s[key].push(meta)}catch(e){alert('ذخیره فایل ناموفق بود: '+e.message);return}
+  try{const meta=await storeMediaFile(f);s.mediaFiles=s.mediaFiles||[];meta.status='draft';s.mediaFiles.push(meta);const key=f.type.startsWith('image/')?'images':f.type.startsWith('audio/')?'audio':'video';s[key]=s[key]||[];s[key].push(meta)}catch(e){alert('ذخیره فایل ناموفق بود: '+e.message);return}
  }
  save();alert('فایل و اطلاعات رسانه‌ای روی همین دستگاه ذخیره شد. برای همگام‌سازی ابری هنوز اتصال Storage لازم است.');
  showPage('record');
@@ -348,7 +363,7 @@ function reportsPage(){
 }
 function myFile(){
  const s=db.students.find(x=>x.id===currentStudent)||db.students[0];if(!s)return '<div class="card">پرونده‌ای به این حساب متصل نشده است.</div>';
- const media=s.mediaFiles||[];
+ const media=(s.mediaFiles||[]).filter(m=>m.status==='published');
  return '<div class="card"><div class="row"><h3 style="flex:1">پرونده و رزومه من</h3><span class="tag final">اطلاعات نهایی</span></div><h2>'+s.name+'</h2><p class="muted">کد: '+s.code+' · '+s.className+'</p><h3>نمرات</h3>'+(s.grades.length?s.grades.map(g=>'<div class="item">'+g.subject+' <b style="float:left">'+g.score+' از ۲۰</b><p class="muted">'+g.term+'</p></div>').join(''):'<p class="muted">نمره نهایی ثبت نشده است.</p>')+'<h3>فعالیت‌ها</h3>'+(s.activities.length?s.activities.map(a=>'<div class="item"><b>'+a.title+'</b> <span class="tag '+(a.kind==='negative'?'negative':'final')+'">'+(a.kind==='negative'?'نیازمند بهبود':'مثبت')+'</span><p>'+a.detail+'</p><small>'+a.date+'</small></div>').join(''):'<p class="muted">فعالیتی ثبت نشده است.</p>')+'<h3>عکس، صوت و ویدئو</h3>'+(media.length?media.map(m=>'<div class="item"><b>'+m.name+'</b><p class="muted">'+m.type+' · '+Math.ceil(m.size/1024)+' KB</p><button class="btn outline" onclick="openMedia(\''+m.id+'\')">باز کردن فایل</button></div>').join(''):'<p class="muted">رسانه‌ای پیوست نشده است.</p>')+'<p>اینستاگرام: '+(s.instagram||'—')+' · یوتیوب: '+(s.youtube||'—')+'</p><h3>پیشرفت</h3><div class="stat">'+s.progress+'٪</div><div class="bar"><span style="width:'+s.progress+'%"></span></div><div class="actions"><button class="btn" onclick="exportPDF()">خروجی PDF / چاپ</button><button class="btn secondary" onclick="exportWord()">خروجی Word</button><button class="btn outline" onclick="showPage(\'complaint\')">ثبت اعتراض</button></div></div>';
 }
 
