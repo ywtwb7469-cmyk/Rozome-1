@@ -1,0 +1,102 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const html = fs.readFileSync('index.html', 'utf8');
+const start = html.indexOf('<script>');
+const end = html.indexOf('</script>', start);
+assert.ok(start >= 0 && end > start, 'inline script must exist');
+const source = html.slice(start + 8, end);
+
+function makeApp() {
+  const elements = new Map();
+  function element(id) {
+    if (!elements.has(id)) {
+      const classes = new Set();
+      elements.set(id, {
+        value: '', files: [], innerHTML: '', textContent: '', placeholder: '',
+        classList: {
+          add: (...xs) => xs.forEach(x => classes.add(x)),
+          remove: (...xs) => xs.forEach(x => classes.delete(x)),
+          contains: x => classes.has(x),
+          toggle: x => classes.has(x) ? classes.delete(x) : classes.add(x)
+        }
+      });
+    }
+    return elements.get(id);
+  }
+  const store = new Map();
+  const context = {
+    document: { getElementById: element, createElement: () => ({ click() {}, set href(v) {}, set download(v) {} }) },
+    localStorage: { getItem: k => store.get(k) || null, setItem: (k,v) => store.set(k,v) },
+    alert: () => {}, prompt: () => null, confirm: () => true,
+    window: { print() {} }, URL: { createObjectURL: () => 'blob:test', revokeObjectURL() {} },
+    Blob, Date, console
+  };
+  vm.createContext(context);
+  vm.runInContext(source, context);
+  return { context, el: element };
+}
+
+test('teacher draft stays unpublished until teacher finalizes it', () => {
+  const { context: c, el } = makeApp();
+  c.role = 'teacher';
+  el('recStudent').value = 's1'; el('recType').value = 'grade';
+  el('recTitle').value = 'آزمون عملکردی'; el('recScore').value = '18';
+  el('recDetail').value = 'آزمون آزمایشی';
+  c.saveRecord(false);
+  assert.equal(c.db.drafts.length, 1);
+  assert.equal(c.db.students[0].grades.some(g => g.subject === 'آزمون عملکردی'), false);
+  c.finalizeDraft(0);
+  assert.equal(c.db.drafts.length, 0);
+  assert.equal(c.db.students[0].grades.some(g => g.subject === 'آزمون عملکردی' && g.score === 18), true);
+  c.role = 'student';
+  assert.match(c.myFile(), /آزمون عملکردی/);
+});
+
+test('direct navigation cannot expose teacher-only pages to student or guest', () => {
+  const { context: c, el } = makeApp();
+  c.role = 'student'; c.showPage('record');
+  assert.equal(c.page, 'home');
+  c.role = 'guest'; c.showPage('myfile');
+  assert.equal(c.page, 'home');
+  c.showPage('students');
+  assert.equal(c.page, 'home');
+});
+
+test('guest search does not reveal student names or grades', () => {
+  const { context: c, el } = makeApp();
+  c.role = 'guest';
+  el('q').value = 'علی';
+  c.runSearch();
+  assert.doesNotMatch(el('results').innerHTML, /علی رضایی/);
+  assert.match(el('results').innerHTML, /نتیجه‌ای پیدا نشد/);
+});
+
+test('student search is limited to the currently selected student', () => {
+  const { context: c, el } = makeApp();
+  c.role = 'student'; c.currentStudent = 's1';
+  el('q').value = 'مهدی';
+  c.runSearch();
+  assert.doesNotMatch(el('results').innerHTML, /مهدی کریمی/);
+});
+
+test('invalid grade is rejected and not published', () => {
+  const { context: c, el } = makeApp();
+  c.role = 'teacher';
+  el('recStudent').value = 's1'; el('recType').value = 'grade';
+  el('recTitle').value = 'نمره نامعتبر'; el('recScore').value = '25';
+  c.saveRecord(true);
+  assert.equal(c.db.students[0].grades.some(g => g.subject === 'نمره نامعتبر'), false);
+});
+
+test('student objection is stored against the selected student', () => {
+  const { context: c, el } = makeApp();
+  c.role = 'student'; c.currentStudent = 's1';
+  el('complaintText').value = 'لطفاً نمره بررسی شود';
+  el('complaintItem').value = 'ریاضی - نمره ۱۸';
+  c.sendComplaint();
+  assert.equal(c.db.complaints.length, 1);
+  assert.equal(c.db.complaints[0].studentId, 's1');
+});
