@@ -237,7 +237,7 @@ function buildNav(){
  ?[['home','خانه'],['students','دانش‌آموزان'],['classes','کلاس‌ها'],['record','ثبت اطلاعات'],['objections','اعتراض‌ها'],['search','جست‌وجو'],['reports','گزارش‌ها']]
  :role==='student'?[['home','خانه'],['myfile','پرونده من'],['complaint','اعتراض'],['search','جست‌وجو']]
  :[['home','معرفی'],['plans','پلن‌ها'],['support','پشتیبانی']];
- $('nav').innerHTML=items.map(([p,t])=>'<button class="'+(page===p?'active':'')+'" onclick="showPage(\\''+p+'\\')">'+t+'</button>').join('');
+ $('nav').innerHTML=items.map(([p,t])=>'<button class="'+(page===p?'active':'')+'" onclick="showPage(\''+p+'\')">'+t+'</button>').join('');
 }
 function showPage(p){
  const allowed=role==='teacher'?['home','students','classes','record','objections','search','reports','settings','plans','support','about','notifications']:role==='student'?['home','myfile','complaint','search','settings','plans','support','about','notifications']:['home','plans','support','about','settings'];
@@ -278,7 +278,7 @@ function editStudent(id){
 }
 function classesPage(){
  const names=[...new Set((db.students||[]).map(s=>s.className).filter(Boolean))];
- return '<div class="card"><div class="row"><h3 style="flex:1">مدیریت کلاس‌ها</h3><button class="btn" onclick="addClass()">ایجاد کلاس</button></div><p class="muted">کلاس‌ها از پرونده دانش‌آموزان استخراج می‌شوند؛ با افزودن کلاس می‌توانید دانش‌آموزان را به آن اختصاص دهید.</p><div class="list">'+names.map(n=>'<div class="item"><b>'+n+'</b><p class="muted">'+db.students.filter(s=>s.className===n).length+' دانش‌آموز</p><button class="btn outline" onclick="renameClass(\''+n.replace(/'/g,"\\'")+'\')">تغییر نام کلاس</button></div>').join('')+'</div></div>';
+ return '<div class="card"><div class="row"><h3 style="flex:1">مدیریت کلاس‌ها</h3><button class="btn" onclick="addClass()">ایجاد کلاس</button></div><p class="muted">کلاس‌ها از پرونده دانش‌آموزان استخراج می‌شوند؛ با افزودن کلاس می‌توانید دانش‌آموزان را به آن اختصاص دهید.</p><div class="list">'+names.map(n=>'<div class="item"><b>'+n+'</b><p class="muted">'+db.students.filter(s=>s.className===n).length+' دانش‌آموز</p><button class="btn outline" onclick="renameClass(\''+n.replace(/'/g,"\'")+'\')">تغییر نام کلاس</button></div>').join('')+'</div></div>';
 }
 function addClass(){const n=prompt('نام کلاس جدید');if(!n||!n.trim())return;const student=prompt('نام دانش‌آموزی که به این کلاس اضافه شود (اختیاری)');if(student){const s=db.students.find(x=>x.name===student.trim());if(s)s.className=n.trim()}save();showPage('classes')}
 function renameClass(oldName){const n=prompt('نام جدید کلاس',oldName);if(!n||!n.trim())return;db.students.forEach(s=>{if(s.className===oldName)s.className=n.trim()});save();showPage('classes')}
