@@ -41,7 +41,7 @@ function makeApp() {
 
 test('teacher draft stays unpublished until teacher finalizes it', () => {
   const { context: c, el } = makeApp();
-  c.role = 'teacher';
+  vm.runInContext("role = 'teacher'", c);
   el('recStudent').value = 's1'; el('recType').value = 'grade';
   el('recTitle').value = 'آزمون عملکردی'; el('recScore').value = '18';
   el('recDetail').value = 'آزمون آزمایشی';
@@ -49,25 +49,25 @@ test('teacher draft stays unpublished until teacher finalizes it', () => {
   assert.equal(vm.runInContext('db.drafts.length', c), 1);
   assert.equal(vm.runInContext("db.students[0].grades.some(g => g.subject === 'آزمون عملکردی')", c), false);
   c.finalizeDraft(0);
-  assert.equal(c.db.drafts.length, 0);
+  assert.equal(vm.runInContext('db.drafts.length', c), 0);
   assert.equal(vm.runInContext("db.students[0].grades.some(g => g.subject === 'آزمون عملکردی' && g.score === 18)", c), true);
-  c.role = 'student';
+  vm.runInContext("role = 'student'", c);
   assert.match(c.myFile(), /آزمون عملکردی/);
 });
 
 test('direct navigation cannot expose teacher-only pages to student or guest', () => {
   const { context: c, el } = makeApp();
-  c.role = 'student'; c.showPage('record');
+  vm.runInContext("role = 'student'", c); c.showPage('record');
   assert.equal(vm.runInContext('page', c), 'home');
-  c.role = 'guest'; c.showPage('myfile');
-  assert.equal(c.page, 'home');
+  vm.runInContext("role = 'guest'", c); c.showPage('myfile');
+  assert.equal(vm.runInContext('page', c), 'home');
   c.showPage('students');
-  assert.equal(c.page, 'home');
+  assert.equal(vm.runInContext('page', c), 'home');
 });
 
 test('guest search does not reveal student names or grades', () => {
   const { context: c, el } = makeApp();
-  c.role = 'guest';
+  vm.runInContext("role = 'guest'", c);
   el('q').value = 'علی';
   c.runSearch();
   assert.doesNotMatch(el('results').innerHTML, /علی رضایی/);
@@ -76,7 +76,7 @@ test('guest search does not reveal student names or grades', () => {
 
 test('student search is limited to the currently selected student', () => {
   const { context: c, el } = makeApp();
-  c.role = 'student'; c.currentStudent = 's1';
+  vm.runInContext("role = 'student'", c); vm.runInContext("currentStudent = 's1'", c);
   el('q').value = 'مهدی';
   c.runSearch();
   assert.doesNotMatch(el('results').innerHTML, /مهدی کریمی/);
@@ -84,7 +84,7 @@ test('student search is limited to the currently selected student', () => {
 
 test('invalid grade is rejected and not published', () => {
   const { context: c, el } = makeApp();
-  c.role = 'teacher';
+  vm.runInContext("role = 'teacher'", c);
   el('recStudent').value = 's1'; el('recType').value = 'grade';
   el('recTitle').value = 'نمره نامعتبر'; el('recScore').value = '25';
   c.saveRecord(true);
@@ -93,7 +93,7 @@ test('invalid grade is rejected and not published', () => {
 
 test('student objection is stored against the selected student', () => {
   const { context: c, el } = makeApp();
-  c.role = 'student'; c.currentStudent = 's1';
+  vm.runInContext("role = 'student'", c); vm.runInContext("currentStudent = 's1'", c);
   el('complaintText').value = 'لطفاً نمره بررسی شود';
   el('complaintItem').value = 'ریاضی - نمره ۱۸';
   c.sendComplaint();
