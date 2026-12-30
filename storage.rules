@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function me() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+    function teacherFor(schoolId, classId) {
+      return signedIn() && me().role == 'teacher'
+        && me().schoolId == schoolId && classId in me().classIds;
+    }
+    function studentFor(schoolId, studentId) {
+      return signedIn() && me().role == 'student'
+        && me().schoolId == schoolId && me().studentId == studentId;
+    }
+
+    match /schools/{schoolId}/classes/{classId}/students/{studentId}/{fileName} {
+      allow read: if teacherFor(schoolId, classId) || studentFor(schoolId, studentId);
+      allow create, update: if teacherFor(schoolId, classId)
+        && request.resource.size < 50 * 1024 * 1024
+        && request.resource.contentType.matches('(image|audio|video)/.*');
+      allow delete: if teacherFor(schoolId, classId);
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
