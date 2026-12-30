@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A user may create only their own pending profile.
+    // Only a trusted school operator using the Firebase Console/Admin SDK
+    // should assign the teacher or student role.
+    match /users/{userId} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && request.resource.data.role == 'pending';
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow update, delete: if false;
+    }
+
+    // No student records, grades, activities, objections or media are exposed
+    // until dedicated server-enforced rules and data models are implemented.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
