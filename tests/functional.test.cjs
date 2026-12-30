@@ -135,10 +135,10 @@ test('English and Dari interface language choices are persisted and applied', ()
   vm.runInContext("role = 'teacher'", c);
   c.setLanguage('en');
   assert.equal(vm.runInContext("localStorage.getItem('rozome1_language')", c), 'en');
-  assert.match(el('app').innerHTML, /Home/);
+  assert.match(el('nav').innerHTML, /Home/);
   c.setLanguage('fa_AF');
   assert.equal(vm.runInContext("localStorage.getItem('rozome1_language')", c), 'fa_AF');
-  assert.match(el('app').innerHTML, /شاگردان/);
+  assert.match(el('nav').innerHTML, /شاگردان/);
 });
 
 test('theme preference is saved locally', () => {
