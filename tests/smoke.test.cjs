@@ -47,3 +47,11 @@ test('student objection, grades, progress, media and social links exist', () => 
     assert.ok(html.includes(phrase), 'Missing expected feature: ' + phrase);
   }
 });
+
+test('Firebase deployment config points to restrictive rules files', () => {
+  const config = JSON.parse(fs.readFileSync('firebase.json', 'utf8'));
+  assert.equal(config.firestore.rules, 'firestore.rules');
+  assert.equal(config.storage.rules, 'storage.rules');
+  assert.ok(fs.existsSync(config.firestore.rules));
+  assert.ok(fs.existsSync(config.storage.rules));
+});
