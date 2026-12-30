@@ -243,14 +243,12 @@ function buildNav(){
 function showPage(p){
  const allowed=role==='teacher'?['home','students','classes','record','objections','search','reports','settings','plans','support','about','notifications']:role==='student'?['home','myfile','complaint','search','settings','plans','support','about','notifications']:['home','plans','support','about','settings'];
  if(!allowed.includes(p))p='home';
- baseShowPage(p);
+ if(p==='classes'||p==='objections'){
+  baseShowPage('home');page=p;buildNav();$('view').innerHTML=p==='classes'?classesPage():objectionsPage();
+ }else baseShowPage(p);
  if(role!=='guest' && p!=='home'){
   const v=$('view');
-  if(v && !v.querySelector('#globalPageSearch')){
-   const box=document.createElement('div');box.className='card';box.style.marginBottom='12px';
-   box.innerHTML='<label for="globalPageSearch"><b>جست‌وجو در همین صفحه</b></label><input class="search" id="globalPageSearch" placeholder="عبارت موردنظر را بنویسید..." oninput="filterCurrentPage(this.value)">';
-   v.prepend(box);
-  }
+  if(v) v.innerHTML='<div class="card" style="margin-bottom:12px"><label for="globalPageSearch"><b>جست‌وجو در همین صفحه</b></label><input class="search" id="globalPageSearch" placeholder="عبارت موردنظر را بنویسید..." oninput="filterCurrentPage(this.value)"></div>'+v.innerHTML;
  }
 }
 function filterCurrentPage(value){
