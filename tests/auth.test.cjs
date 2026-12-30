@@ -18,7 +18,7 @@ test('email, Google, guest and password recovery actions are present', () => {
 });
 
 test('Firebase is not falsely treated as configured before project credentials are supplied', () => {
-  const context = { console };
+  const context = { console, localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } };
   vm.createContext(context);
   vm.runInContext(source, context);
   assert.equal(vm.runInContext('firebaseReady()', context), false);
