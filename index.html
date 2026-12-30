@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102747"><title>Rozome 1 | رزومه یک</title>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
 :root{--navy:#102747;--navy2:#183b63;--teal:#0f8b83;--gold:#e5b94c;--bg:#f3f6fb;--card:#fff;--ink:#17263d;--muted:#6c7b91;--line:#e4eaf2;--danger:#c94c55;--ok:#13866d;--shadow:0 12px 30px #10274712}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.wrap{max-width:1120px;margin:auto;padding:16px}.top{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:14px 0;position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}.topin{max-width:1120px;margin:auto;padding:0 16px;display:flex;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px;flex:1}.hamb,.ghost{background:#ffffff18;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:9px 12px}.pill{font-size:12px;border-radius:99px;background:#ffffff20;padding:5px 10px}.hero{background:linear-gradient(135deg,#102747,#176d76);color:white;border-radius:22px;padding:24px;margin:18px 0;box-shadow:var(--shadow)}.hero h1{margin:0 0 8px;font-size:26px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.card h3{margin:0 0 12px}.btn{background:var(--teal);color:white;padding:11px 15px;border-radius:12px;font-weight:700}.btn.secondary{background:var(--navy)}.btn.gold{background:var(--gold);color:#32270d}.btn.outline{background:transparent;color:var(--navy);border:1px solid var(--line)}.btn.red{background:var(--danger)}.btn:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.field{display:grid;gap:6px;margin:10px 0}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px;color:var(--ink)}textarea{min-height:84px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stat{font-size:26px;font-weight:800;color:var(--teal)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.nav button{background:#e8eef6;color:var(--navy);padding:10px 13px;border-radius:12px}.nav button.active{background:var(--navy);color:white}.menu{position:fixed;inset:0 auto 0 0;width:min(320px,85vw);background:var(--navy);color:white;z-index:10;padding:22px;box-shadow:0 0 0 999px #0008;overflow:auto}.menu button{display:block;width:100%;text-align:right;background:#ffffff12;color:white;padding:13px;border-radius:12px;margin:8px 0}.close{float:left;background:#ffffff20;color:white;border-radius:10px;padding:7px}.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.tag{display:inline-block;font-size:11px;border-radius:99px;padding:4px 8px;background:#e6f4f1;color:#08776b}.tag.pending{background:#fff4d8;color:#8a6500}.tag.final{background:#e4f4ed;color:#08734e}.tag.negative{background:#fdebed;color:#a52e3b}.bar{height:10px;background:#e9eef4;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#54c4ad);border-radius:99px}.chart{display:flex;align-items:end;gap:10px;height:130px;padding:10px 0}.chart div{flex:1;background:linear-gradient(#18a99a,#0f766e);border-radius:7px 7px 0 0;min-width:16px;position:relative}.chart small{position:absolute;bottom:-22px;right:0;left:0;text-align:center;font-size:10px}.login{max-width:470px;margin:5vh auto}.logo{font-size:42px}.notice{background:#fff8df;border:1px solid #f1df9d;border-radius:12px;padding:12px;color:#6b551b;font-size:13px}.footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}.dark{--bg:#0c1728;--card:#14243a;--ink:#edf3fb;--muted:#a9b7c9;--line:#263b55}.dark .item,.dark .field input,.dark .field select,.dark .field textarea,.dark .search{background:#172a43;color:#edf3fb;border-color:#2b405b}.dark .nav button{background:#203752;color:#dce8f6}.dark .nav button.active{background:#0f8b83}.dark .bar{background:#263b55}.dark .notice{background:#40371d;color:#f8e6a8;border-color:#6e5a20}
@@ -14,7 +17,7 @@
 <main class="wrap">
 <section id="login" class="login">
  <div class="hero" style="text-align:center"><div class="logo">🎓</div><h1>رزومه ۱ | Rozome 1</h1><p>پرونده و سنجش عملکرد دانش‌آموزان هنرستان</p></div>
- <div class="card"><h2>ورود به نرم‌افزار</h2><div class="field"><label>روش ورود</label><select id="loginMethod" onchange="switchLogin()"><option value="phone">شماره موبایل</option><option value="email">ایمیل</option></select></div><div class="field"><label id="loginLabel">شماره موبایل</label><input id="loginId" placeholder="شماره موبایل را وارد کنید"></div><div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور"></div><div class="actions"><button class="btn" onclick="demoLogin('student')">ورود دانش‌آموز</button><button class="btn secondary" onclick="demoLogin('teacher')">ورود معلم</button></div><div class="actions"><button class="btn outline" onclick="register()">ثبت‌نام حساب جدید</button><button class="btn gold" onclick="guest()">ورود به‌عنوان مهمان</button></div><p class="notice">نسخه نمایشی: ورود و ثبت‌نام واقعی با پیامک یا ایمیل پس از اتصال سرویس احراز هویت فعال می‌شود. برای آزمایش محیط، یکی از دو نقش را انتخاب کنید.</p></div>
+ <div class="card"><h2>ورود به نرم‌افزار</h2><div class="field"><label>روش ورود</label><select id="loginMethod" onchange="switchLogin()"><option value="email">ایمیل و رمز عبور</option><option value="phone">شماره موبایل</option></select></div><div class="field"><label id="loginLabel">ایمیل</label><input id="loginId" type="email" placeholder="name@example.com" autocomplete="username"></div><div class="field"><label>رمز عبور</label><input id="loginPass" type="password" placeholder="رمز عبور" autocomplete="current-password"></div><div class="actions"><button class="btn" onclick="emailSignIn()">ورود با ایمیل</button><button class="btn secondary" onclick="googleSignIn()">ورود با Google</button></div><div class="actions"><button class="btn outline" onclick="register()">ساخت حساب رایگان با ایمیل</button><button class="btn gold" onclick="guest()">ورود به‌عنوان مهمان</button></div><p id="authMessage" class="notice">ورود با ایمیل، Google و مهمان از مسیر رایگان Firebase قابل راه‌اندازی است. برای شماره موبایل، ورود بدون پیامک هنوز به سرویس امن جداگانه نیاز دارد؛ شماره تأییدنشده را حساب تأییدشده حساب نمی‌کنیم.</p><details style="margin-top:14px"><summary>حالت آزمایشی رابط (بدون حساب واقعی)</summary><p class="muted">فقط برای تست نمایشی؛ این دکمه‌ها احراز هویت واقعی نیستند.</p><div class="actions"><button class="btn outline" onclick="demoLogin('student')">نمایش پنل دانش‌آموز</button><button class="btn outline" onclick="demoLogin('teacher')">نمایش پنل معلم</button></div></details></div>
 </section>
 <section id="app" class="hidden">
  <div class="hero"><h1 id="welcome">سلام 👋</h1><p id="subtitle">پرونده‌ها و گزارش‌های آموزشی</p><div class="row"><span class="pill" id="modePill"></span><span class="pill">نسخه آزمایشی</span></div></div>
@@ -65,4 +68,132 @@ function supportPage(){return '<div class="card"><h3>پشتیبانی</h3><div c
 function sendSupport(){db.support.push({title:$('supTitle').value,text:$('supText').value});save();alert('پیام در نسخه آزمایشی ذخیره شد.')}
 function exportPDF(){window.print()}
 async function exportWord(){let s=db.students.find(x=>x.id===currentStudent)||db.students[0];let html='<html><meta charset="utf-8"><body dir="rtl"><h1>پرونده '+s.name+'</h1><p>کد: '+s.code+'</p><h2>نمرات</h2><ul>'+s.grades.map(g=>'<li>'+g.subject+': '+g.score+'</li>').join('')+'</ul><h2>فعالیت‌ها</h2><ul>'+s.activities.map(a=>'<li>'+a.title+' - '+a.detail+'</li>').join('')+'</ul><p>پیشرفت: '+s.progress+'%</p></body></html>';let blob=new Blob(['\ufeff',html],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Rozome1-'+s.code+'.doc';a.click();URL.revokeObjectURL(a.href)}
+
+/* Firebase Authentication: free email/password, Google and anonymous guest.
+   Replace the placeholder config with the web app config from Firebase Console. */
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "YOUR_FIREBASE_PROJECT.firebaseapp.com",
+  projectId: "YOUR_FIREBASE_PROJECT_ID",
+  appId: "YOUR_FIREBASE_APP_ID"
+};
+function firebaseReady(){
+  return typeof firebase !== 'undefined' &&
+    firebaseConfig.apiKey !== 'YOUR_FIREBASE_API_KEY' &&
+    firebaseConfig.projectId !== 'YOUR_FIREBASE_PROJECT_ID';
+}
+function initFirebase(){
+  if(!firebaseReady()) return false;
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    return true;
+  }catch(e){console.error(e);return false}
+}
+function authMessage(message){
+  const el=$('authMessage');
+  if(el) el.textContent=message;
+}
+function switchLogin(){
+  const phone=$('loginMethod').value==='phone';
+  $('loginLabel').textContent=phone?'شماره موبایل':'ایمیل';
+  $('loginId').type=phone?'tel':'email';
+  $('loginId').placeholder=phone?'مثلاً 09xxxxxxxxx':'name@example.com';
+  $('loginId').autocomplete=phone?'tel':'username';
+  authMessage(phone
+    ? 'ورود با شماره بدون پیامک در Firebase به‌صورت آماده پشتیبانی نمی‌شود. برای جلوگیری از جعل شماره، این روش را تا راه‌اندازی backend امن فعال نمی‌کنیم.'
+    : 'برای ورود ایمیل و رمز عبور یا Google را انتخاب کنید. این روش‌ها در پلن رایگان Firebase قابل استفاده‌اند.');
+}
+async function emailSignIn(){
+  if($('loginMethod').value==='phone'){
+    authMessage('ورود با شماره فعلاً فعال نیست؛ ورود با شماره و رمز بدون تأیید مالکیت شماره امن نیست و Firebase برای پیامک OTP هزینه جداگانه دارد.');
+    return;
+  }
+  if(!initFirebase()){authMessage('برای فعال‌سازی، ابتدا تنظیمات Firebase را در کد وارد کنید. راهنمای اتصال در README مخزن قرار دارد.');return}
+  const email=$('loginId').value.trim(),password=$('loginPass').value;
+  if(!email||!password){authMessage('ایمیل و رمز عبور را وارد کنید.');return}
+  try{
+    const result=await firebase.auth().signInWithEmailAndPassword(email,password);
+    await completeFirebaseUser(result.user);
+  }catch(e){authMessage(firebaseError(e))}
+}
+async function register(){
+  if($('loginMethod').value==='phone'){
+    authMessage('ثبت‌نام با شماره بدون پیامک هنوز فعال نیست. فعلاً با ایمیل یا Google حساب بسازید.');
+    return;
+  }
+  if(!initFirebase()){authMessage('ابتدا تنظیمات Firebase را طبق README وارد کنید.');return}
+  const email=$('loginId').value.trim(),password=$('loginPass').value;
+  if(!email||password.length<8){authMessage('ایمیل معتبر و رمز عبور حداقل ۸ کاراکتری وارد کنید.');return}
+  try{
+    const result=await firebase.auth().createUserWithEmailAndPassword(email,password);
+    await result.user.sendEmailVerification();
+    await firebase.firestore().collection('users').doc(result.user.uid).set({
+      email:result.user.email,displayName:result.user.displayName||'',role:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await firebase.auth().signOut();
+    authMessage('حساب ساخته شد. ایمیل تأیید را باز کنید؛ پس از تأیید، مدرسه باید نقش دانش‌آموز یا معلم را برای حسابتان فعال کند.');
+  }catch(e){authMessage(firebaseError(e))}
+}
+async function googleSignIn(){
+  if(!initFirebase()){authMessage('ابتدا تنظیمات Firebase را طبق README وارد کنید.');return}
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    await firebase.auth().signInWithRedirect(provider);
+  }catch(e){authMessage(firebaseError(e))}
+}
+async function completeFirebaseUser(user){
+  if(user.isAnonymous){role='guest';enter();return}
+  if(user.providerData.some(p=>p.providerId==='password')&&!user.emailVerified){
+    await user.sendEmailVerification();
+    await firebase.auth().signOut();
+    authMessage('ابتدا ایمیل تأیید را باز کنید. لینک تأیید دوباره ارسال شد.');
+    return;
+  }
+  const ref=firebase.firestore().collection('users').doc(user.uid);
+  let snap=await ref.get();
+  if(!snap.exists){
+    await ref.set({email:user.email||'',displayName:user.displayName||'',role:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    snap=await ref.get();
+  }
+  const profile=snap.data()||{};
+  if(profile.role!=='teacher'&&profile.role!=='student'){
+    await firebase.auth().signOut();
+    authMessage('حساب شما شناسایی شد، اما هنوز نقش دانش‌آموز یا معلم برای آن فعال نشده است. با مسئول مدرسه تماس بگیرید.');
+    return;
+  }
+  role=profile.role;
+  if(role==='student'&&profile.studentId) currentStudent=profile.studentId;
+  enter();
+}
+function firebaseError(e){
+  const codes={
+    'auth/invalid-email':'فرمت ایمیل درست نیست.',
+    'auth/user-not-found':'حسابی با این ایمیل پیدا نشد.',
+    'auth/wrong-password':'رمز عبور اشتباه است.',
+    'auth/email-already-in-use':'این ایمیل قبلاً ثبت شده است.',
+    'auth/weak-password':'رمز عبور باید حداقل ۸ کاراکتر باشد.',
+    'auth/popup-blocked':'مرورگر ورود گوگل را مسدود کرد؛ دوباره تلاش کنید.',
+    'auth/operation-not-allowed':'این روش ورود هنوز در Firebase فعال نشده است.',
+    'auth/network-request-failed':'اتصال اینترنت را بررسی کنید.'
+  };
+  return codes[e.code]||('ورود انجام نشد: '+(e.message||'خطای نامشخص'));
+}
+async function guest(){
+  if(initFirebase()){
+    try{await firebase.auth().signInAnonymously();role='guest';enter();return}
+    catch(e){authMessage(firebaseError(e)+' ورود نمایشی مهمان باز می‌شود.')}
+  }
+  role='guest';enter();
+}
+async function logout(){
+  if(firebaseReady()&&firebase.apps.length){try{await firebase.auth().signOut()}catch(e){console.error(e)}}
+  role='guest';$('app').classList.add('hidden');$('login').classList.remove('hidden');$('rolePill').textContent='خوش آمدید';
+}
+(function handleGoogleRedirect(){
+  if(!initFirebase()) return;
+  firebase.auth().getRedirectResult().then(result=>{
+    if(result&&result.user) return completeFirebaseUser(result.user);
+  }).catch(e=>authMessage(firebaseError(e)));
+})();
+
 </script></body></html>
