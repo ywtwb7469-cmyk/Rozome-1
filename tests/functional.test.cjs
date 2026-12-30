@@ -129,3 +129,20 @@ test('teacher objection review stores a response and resolved state', () => {
 });
 
 // Regression coverage for the latest navigation and workflow fixes.
+
+test('English and Dari interface language choices are persisted and applied', () => {
+  const { context: c, el } = makeApp();
+  vm.runInContext("role = 'teacher'", c);
+  c.setLanguage('en');
+  assert.equal(vm.runInContext("localStorage.getItem('rozome1_language')", c), 'en');
+  assert.match(el('app').innerHTML, /Home/);
+  c.setLanguage('fa_AF');
+  assert.equal(vm.runInContext("localStorage.getItem('rozome1_language')", c), 'fa_AF');
+  assert.match(el('app').innerHTML, /شاگردان/);
+});
+
+test('theme preference is saved locally', () => {
+  const { context: c } = makeApp();
+  c.setTheme('dark');
+  assert.equal(vm.runInContext("localStorage.getItem('rozome1_theme')", c), 'dark');
+});
